@@ -3,18 +3,12 @@
 Comprehensive Market Signal Monitor v5.1
 ========================================
 Monitors all backtested trading signals and sends alerts.
-+ Robot James module (Ensemble 50/50 mom+below-SMA base + 4-way EO strict overlay)
 
 SCHEDULE: Three emails daily (weekdays)
 - 9:45 AM ET:  Post-open snapshot (open mode)
 - 11:00 AM ET: Mid-day preview (preclose mode)
 - 4:05 PM ET:  Market close confirmation (close mode)
 
-Robot James decision points:
-- TD1 close:  Set 60/40 base (30% mom pick + 30% below-SMA pick + 40% GLD)
-- TD15 close: Rotate 100% into 4-way EO lagger (TMF/TQQQ/UPRO/SOXL) or strict skip
-- EOM close:  Rotate back to cash; next TD1 sets new base
-Execution: Market-on-Close (MOC) by 3:50 PM ET. After-hours fallback if missed.
 """
 
 import os
@@ -48,530 +42,6 @@ IS_CLOSE = not (IS_OPEN or IS_PRECLOSE)
 # Backwards-compatible flag used throughout: any pre-close run (open OR preclose)
 # behaves like the old "preclose" mode for body-level rendering decisions
 IS_PRECLOSE_LIKE = IS_OPEN or IS_PRECLOSE
-
-# Robot James state file (written after each run, read by dashboard)
-RJ_STATE_FILE = os.environ.get('ROBOT_JAMES_STATE', '/tmp/robot_james_state.json')
-
-# =============================================================================
-# ROBOT JAMES MODULE
-# =============================================================================
-# Strategy: Ensemble 50/50 mom+below-SMA base + 4-way EO strict overlay
-#   Base (TD1 -> TD15 close):
-#     - Momentum-60d pick (highest trailing 60-day return from SPY/QQQ/SMH)
-#     - Below-SMA50 pick (most-below-SMA50 from SPY/QQQ/SMH)
-#     - Rules agree -> 60% that equity + 40% GLD
-#     - Rules disagree -> 30% pick_A + 30% pick_B + 40% GLD
-#   Overlay (TD15 -> EOM close):
-#     - 4-way EO strict: biggest MTD lagger among SPY/QQQ/SMH/TLT at TD14
-#     - TLT lagger -> TMF (no gate)
-#     - Equity lagger -> leveraged ETF if below SMA50; else SKIP (stay in base)
-# Execution: MOC by 3:50 PM ET (Fidelity), after-hours fallback if missed.
-# =============================================================================
-RJ_BASE_POOL = ['SPY', 'QQQ', 'SMH']
-RJ_OVERLAY_POOL = ['SPY', 'QQQ', 'SMH', 'TLT']
-RJ_LEV_MAP = {'SPY': 'UPRO', 'QQQ': 'TQQQ', 'SMH': 'SOXL', 'TLT': 'TMF'}
-RJ_GLD = 'GLD'
-RJ_HEADER_BAR = "=" * 70
-
-
-def nyse_holidays(year):
-    """Dates the NYSE is closed in `year` (full-day closures, by rule). Used to
-    project the rest of a month's trading days: counting every weekday made a
-    month with a holiday one day too long ("TD 6 of 21" in November 2026) and
-    put the next decision date a day early when the holiday fell before it."""
-    import datetime as _dt
-
-    def nth(month, weekday, n):                    # n-th weekday of a month (n=-1: last)
-        if n > 0:
-            d = _dt.date(year, month, 1)
-            d += _dt.timedelta(days=(weekday - d.weekday()) % 7 + 7 * (n - 1))
-            return d
-        d = _dt.date(year, month + 1, 1) - _dt.timedelta(days=1) if month < 12 else _dt.date(year, 12, 31)
-        return d - _dt.timedelta(days=(d.weekday() - weekday) % 7)
-
-    def observed(d):                                # Saturday -> Friday, Sunday -> Monday
-        if d.weekday() == 5:
-            return d - _dt.timedelta(days=1)
-        if d.weekday() == 6:
-            return d + _dt.timedelta(days=1)
-        return d
-
-    a, b, c = year % 19, year // 100, year % 100    # Easter (anonymous Gregorian algorithm)
-    d, e = b // 4, b % 4
-    g = (8 * b + 13) // 25
-    h = (19 * a + b - d - g + 15) % 30
-    i, k = c // 4, c % 4
-    l = (32 + 2 * e + 2 * i - h - k) % 7
-    m = (a + 11 * h + 19 * l) // 433
-    easter = _dt.date(year, (h + l - 7 * m + 90) // 25, (h + l - 7 * m + 33 * ((h + l - 7 * m + 90) // 25) + 19) % 32)
-
-    out = {nth(1, 0, 3), nth(2, 0, 3), easter - _dt.timedelta(days=2), nth(5, 0, -1),
-           observed(_dt.date(year, 6, 19)), observed(_dt.date(year, 7, 4)), nth(9, 0, 1),
-           nth(11, 3, 4), observed(_dt.date(year, 12, 25))}
-    ny = _dt.date(year, 1, 1)
-    if ny.weekday() != 5:                           # New Year's on a Saturday is not observed
-        out.add(observed(ny))
-    return out
-
-
-def is_nyse_session(day):
-    """True for a weekday that is not a full-day NYSE holiday."""
-    import datetime as _dt
-    d = day.date() if hasattr(day, 'date') else day
-    return d.weekday() < 5 and d not in nyse_holidays(d.year)
-
-
-def rj_compute_td_info(ref_date, trading_days):
-    """Compute TD number info for reference date against calendar of trading days."""
-    ref = pd.Timestamp(ref_date).normalize()
-    month_start = ref.replace(day=1)
-    tds_past = [d for d in trading_days
-                if pd.Timestamp(d).normalize() >= month_start
-                and pd.Timestamp(d).normalize() <= ref]
-    if not tds_past:
-        return None
-    current_td = len(tds_past)
-    td1_date = pd.Timestamp(tds_past[0]).normalize()
-    next_month = (month_start + pd.DateOffset(months=1)).replace(day=1)
-    all_tds = [d for d in trading_days
-               if pd.Timestamp(d).normalize() >= month_start
-               and pd.Timestamp(d).normalize() < next_month]
-    last_known = pd.Timestamp(trading_days[-1]).normalize()
-    if last_known < next_month - pd.Timedelta(days=1):
-        scan = last_known + pd.Timedelta(days=1)
-        while scan < next_month:
-            if is_nyse_session(scan):
-                all_tds.append(scan)
-            scan += pd.Timedelta(days=1)
-    all_tds = sorted(set(all_tds))
-    total_tds = len(all_tds)
-    td14 = pd.Timestamp(all_tds[13]).normalize() if total_tds >= 14 else None
-    td15 = pd.Timestamp(all_tds[14]).normalize() if total_tds >= 15 else None
-    eom = pd.Timestamp(all_tds[-1]).normalize() if total_tds >= 1 else None
-    return {
-        'current_td': current_td,
-        'total_tds': total_tds,
-        'is_td1': current_td == 1,
-        'is_td14': current_td == 14,
-        'is_td15': current_td == 15,
-        'is_eom': ref == eom,
-        'td1_date': td1_date,
-        'td14_date': td14,
-        'td15_date': td15,
-        'eom_date': eom,
-        'all_tds_month': all_tds,
-    }
-
-
-def rj_compute_base_weights(data, decision_date):
-    """Compute base rule picks at decision_date close. Returns dict for rendering."""
-    decision_date = pd.Timestamp(decision_date).normalize()
-    mom60, below_sma = {}, {}
-    for t in RJ_BASE_POOL:
-        if t not in data: continue
-        df = data[t]
-        df_cut = df[df.index <= decision_date]
-        if len(df_cut) < 61: continue
-        close = df_cut['Close']
-        mom60[t] = float(close.iloc[-1] / close.iloc[-61] - 1)
-        sma50 = close.rolling(50).mean()
-        if pd.notna(sma50.iloc[-1]) and sma50.iloc[-1] > 0:
-            below_sma[t] = float(close.iloc[-1] / sma50.iloc[-1] - 1)
-    # A pick is made only when every pool ticker has a valid reading for both
-    # rules. The picks used to default to SPY when a reading was missing (a
-    # blank Yahoo close makes all of them NaN), and two defaults were then
-    # reported as "rules AGREE on SPY".
-    def _ok(d, t):
-        return t in d and d[t] is not None and d[t] == d[t]
-    missing = [t for t in RJ_BASE_POOL if not (_ok(mom60, t) and _ok(below_sma, t))]
-    if missing:
-        return {
-            'mom_pick': None, 'below_sma_pick': None, 'weights': {}, 'gld_weight': 0.40,
-            'rules_agree': False, 'agree_ticker': None,
-            'mom60_values': mom60, 'below_sma_values': below_sma,
-            'unavailable': 'price data missing for ' + ', '.join(missing),
-        }
-    mom_pick = max(RJ_BASE_POOL, key=lambda t: mom60[t])
-    sma_pick = min(RJ_BASE_POOL, key=lambda t: below_sma[t])
-    agree = (mom_pick == sma_pick)
-    weights = {mom_pick: 0.60} if agree else {mom_pick: 0.30, sma_pick: 0.30}
-    return {
-        'mom_pick': mom_pick,
-        'below_sma_pick': sma_pick,
-        'unavailable': None,
-        'weights': weights,
-        'gld_weight': 0.40,
-        'rules_agree': agree,
-        'agree_ticker': mom_pick if agree else None,
-        'mom60_values': mom60,
-        'below_sma_values': below_sma,
-    }
-
-
-def rj_compute_overlay(data, td1_date, td14_date, td15_date):
-    """Compute 4-way EO strict overlay decision."""
-    td1_date = pd.Timestamp(td1_date).normalize()
-    td14_date = pd.Timestamp(td14_date).normalize()
-    td15_date = pd.Timestamp(td15_date).normalize()
-    mtd = {}
-    for t in RJ_OVERLAY_POOL:
-        if t not in data: continue
-        df = data[t]
-        idx = df.index.normalize()
-        td1_sub = df[idx <= td1_date]
-        td14_sub = df[idx <= td14_date]
-        if len(td1_sub) == 0 or len(td14_sub) == 0: continue
-        mtd[t] = float(td14_sub['Close'].iloc[-1] / td1_sub['Close'].iloc[-1] - 1)
-    if not mtd:
-        return None
-    lagger = min(mtd, key=mtd.get)
-    gate_status = {}
-    strict_skip = False
-    skip_reason = None
-    signal_asset = None
-    if lagger == 'TLT':
-        signal_asset = 'TMF'
-    else:
-        df = data[lagger]
-        df_cut = df[df.index.normalize() <= td15_date]
-        close = df_cut['Close']
-        sma50 = close.rolling(50).mean()
-        if pd.notna(sma50.iloc[-1]) and sma50.iloc[-1] > 0:
-            pct = float(close.iloc[-1] / sma50.iloc[-1] - 1)
-            gate_status[lagger] = pct
-            if close.iloc[-1] < sma50.iloc[-1]:
-                signal_asset = RJ_LEV_MAP[lagger]
-            else:
-                strict_skip = True
-                skip_reason = f"{lagger} is {pct*100:+.1f}% vs SMA50 (above trend) - gate FAIL"
-    for t in ['SPY', 'QQQ', 'SMH']:
-        if t not in gate_status and t in data:
-            df = data[t]
-            df_cut = df[df.index.normalize() <= td15_date]
-            close = df_cut['Close']
-            sma50 = close.rolling(50).mean()
-            if pd.notna(sma50.iloc[-1]) and sma50.iloc[-1] > 0:
-                gate_status[t] = float(close.iloc[-1] / sma50.iloc[-1] - 1)
-    return {
-        'lagger': lagger,
-        'mtd_values': mtd,
-        'signal_asset': signal_asset,
-        'gate_status': gate_status,
-        'strict_skip': strict_skip,
-        'skip_reason': skip_reason,
-    }
-
-
-def rj_determine_action(td_info):
-    current_td = td_info['current_td']
-    if td_info['is_td1']:
-        atype, severity = 'TD1_SET_BASE', 'action_required'
-    elif td_info['is_td15']:
-        atype, severity = 'TD15_OVERLAY', 'action_required'
-    elif td_info['is_eom']:
-        atype, severity = 'EOM_ROTATE_BACK', 'action_required'
-    else:
-        atype, severity = 'HOLD', 'none'
-    next_date, next_type = None, None
-    if current_td < 15 and td_info['td15_date'] is not None:
-        next_date, next_type = td_info['td15_date'], 'TD15_OVERLAY'
-    elif current_td < td_info['total_tds'] and td_info['eom_date'] is not None:
-        next_date, next_type = td_info['eom_date'], 'EOM_ROTATE_BACK'
-    days_until = None
-    if next_date is not None:
-        today_ts = pd.Timestamp.today().normalize()
-        days_until = (next_date - today_ts).days
-    return {
-        'type': atype,
-        'severity': severity,
-        'next_decision_date': str(next_date.date()) if next_date is not None else None,
-        'next_decision_type': next_type,
-        'days_until_next_decision': days_until,
-    }
-
-
-def rj_compute_state(data, ref_date=None):
-    """Compute full Robot James state dictionary."""
-    ref = pd.Timestamp(ref_date).normalize() if ref_date else pd.Timestamp.today().normalize()
-    if 'SPY' not in data:
-        return None
-    trading_days = sorted(data['SPY'].index.normalize().unique().tolist())
-    td_info = rj_compute_td_info(ref, trading_days)
-    if td_info is None:
-        return None
-    state = {
-        'ref_date': str(ref.date()),
-        'computed_at': datetime.now().isoformat(),
-        'current_td': td_info['current_td'],
-        'total_tds_this_month': td_info['total_tds'],
-        'td1_date': str(td_info['td1_date'].date()) if td_info['td1_date'] is not None else None,
-        'td14_date': str(td_info['td14_date'].date()) if td_info['td14_date'] is not None else None,
-        'td15_date': str(td_info['td15_date'].date()) if td_info['td15_date'] is not None else None,
-        'eom_date': str(td_info['eom_date'].date()) if td_info['eom_date'] is not None else None,
-        'is_td1': td_info['is_td1'],
-        'is_td14': td_info['is_td14'],
-        'is_td15': td_info['is_td15'],
-        'is_eom': td_info['is_eom'],
-    }
-    latest_date = trading_days[-1]
-    state['projected_base'] = rj_compute_base_weights(data, latest_date)
-    if td_info['current_td'] >= 15 and td_info['td15_date'] is not None:
-        state['actual_overlay'] = rj_compute_overlay(
-            data, td_info['td1_date'], td_info['td14_date'], td_info['td15_date'])
-    yesterday = trading_days[-2] if len(trading_days) >= 2 else trading_days[-1]
-    state['projected_overlay'] = rj_compute_overlay(
-        data, td_info['td1_date'], yesterday, latest_date)
-    state['action'] = rj_determine_action(td_info)
-    return state
-
-
-def rj_write_state(state, path=None):
-    path = path or RJ_STATE_FILE
-    try:
-        with open(path, 'w') as f:
-            json.dump(state, f, indent=2, default=str)
-    except Exception as e:
-        print(f"[RJ] Could not write state: {e}")
-
-
-def _rj_fmt_pct(v, sign=True):
-    if v is None: return "n/a"
-    return f"{v*100:+.2f}%" if sign else f"{v*100:.2f}%"
-
-
-def rj_render_block(state):
-    """Return (subject_prefix, body_block). If HOLD day, subject_prefix is empty."""
-    if state is None:
-        return "", ""
-    atype = state['action']['type']
-    if atype == 'TD1_SET_BASE':
-        return _rj_render_td1(state)
-    if atype == 'TD15_OVERLAY':
-        return _rj_render_td15(state)
-    if atype == 'EOM_ROTATE_BACK':
-        return _rj_render_eom(state)
-    return _rj_render_hold(state)
-
-
-def _rj_render_td1(state):
-    pb = state['projected_base']
-    if pb.get('unavailable'):
-        subj = "[ACTION REQUIRED] Robot James TD1 - base picks UNAVAILABLE, compute by hand before 3:50 PM"
-        L = [RJ_HEADER_BAR, "ROBOT JAMES - TD1 - BASE PICKS UNAVAILABLE", RJ_HEADER_BAR,
-             f"The base picks could not be computed: {pb['unavailable']}.",
-             "No position is shown rather than a default. Check SPY, QQQ and SMH",
-             "(60-day return; distance below the 50-day average) and set the base by hand.",
-             RJ_HEADER_BAR, ""]
-        return subj, "\n".join(L)
-    mom_pick = pb['mom_pick']
-    sma_pick = pb['below_sma_pick']
-    agree = pb['rules_agree']
-    if agree:
-        subj = f"[ACTION REQUIRED] Robot James TD1 - SET BASE 60% {mom_pick} + 40% GLD by 3:50 PM"
-    else:
-        subj = f"[ACTION REQUIRED] Robot James TD1 - SET BASE {mom_pick}/{sma_pick}/GLD by 3:50 PM"
-    L = [RJ_HEADER_BAR,
-         "ROBOT JAMES - TD1: SET BASE WEIGHTS TODAY (MOC by 3:50 PM ET)",
-         RJ_HEADER_BAR, "",
-         "Rule inputs:",
-         "  Momentum-60d (pick HIGHEST trailing 60d return):"]
-    for t, v in sorted(pb['mom60_values'].items(), key=lambda x: -x[1]):
-        marker = " <- PICK" if t == mom_pick else ""
-        L.append(f"    {t}: {_rj_fmt_pct(v)}{marker}")
-    L.append("  Most-below-SMA50 (pick LOWEST % vs SMA50):")
-    for t, v in sorted(pb['below_sma_values'].items(), key=lambda x: x[1]):
-        marker = " <- PICK" if t == sma_pick else ""
-        L.append(f"    {t}: {_rj_fmt_pct(v)}{marker}")
-    L.append("")
-    if agree:
-        L.append(f"Rules AGREE on {mom_pick}")
-        L.append("")
-        L.append("EXECUTE AT TODAY'S CLOSE (MOC):")
-        L.append(f"  -> 60% {mom_pick}")
-        L.append(f"  -> 40% GLD")
-    else:
-        L.append("Rules DISAGREE - split equity allocation 30/30")
-        L.append("")
-        L.append("EXECUTE AT TODAY'S CLOSE (MOC):")
-        L.append(f"  -> 30% {mom_pick}  (momentum-60d pick)")
-        L.append(f"  -> 30% {sma_pick}  (most-below-SMA50 pick)")
-        L.append(f"  -> 40% GLD")
-    L.append("")
-    L.append("Submit MOC orders before 3:50 PM ET (Fidelity).")
-    L.append("Fallback: after-hours fill if missed; avoid next-day open.")
-    L.append("")
-    L.append(f"Next decision: TD15 ({state.get('td15_date')}) - 4-way EO overlay rotation")
-    L.append(RJ_HEADER_BAR)
-    return subj, "\n".join(L)
-
-
-def _rj_render_td15(state):
-    ov = state.get('projected_overlay') or state.get('actual_overlay')
-    if ov is None:
-        return "", ""
-    lagger = ov['lagger']
-    mtd = ov['mtd_values']
-    sig = ov['signal_asset']
-    skip = ov['strict_skip']
-    gate = ov['gate_status']
-    reason = ov['skip_reason']
-    if skip:
-        subj = "[ACTION: NONE] Robot James TD15 - STRICT SKIP, stay in base"
-    else:
-        subj = f"[ACTION REQUIRED] Robot James TD15 - Rotate 100% -> {sig} by 3:50 PM"
-    L = [RJ_HEADER_BAR,
-         "ROBOT JAMES - TD15: OVERLAY ROTATION TODAY (MOC by 3:50 PM ET)",
-         RJ_HEADER_BAR, "",
-         f"MTD at TD14 close ({state.get('td14_date')}):"]
-    for t, v in sorted(mtd.items(), key=lambda x: x[1]):
-        marker = " <- LAGGER" if t == lagger else ""
-        L.append(f"  {t}: {_rj_fmt_pct(v)}{marker}")
-    L.append("")
-    if lagger == 'TLT':
-        L.append(f"Lagger: TLT -> Signal asset: TMF (no gate needed)")
-        L.append("")
-        L.append("EXECUTE AT TODAY'S CLOSE (MOC):")
-        L.append(f"  -> SELL ALL base positions")
-        L.append(f"  -> BUY 100% TMF")
-    else:
-        L.append(f"Gate check - equity lagger vs SMA50:")
-        for t in ['SPY', 'QQQ', 'SMH']:
-            if t in gate:
-                v = gate[t]
-                status = "BELOW SMA50 (PASS)" if v < 0 else "ABOVE SMA50 (FAIL)"
-                marker = " <- LAGGER" if t == lagger else ""
-                L.append(f"  {t}: {_rj_fmt_pct(v)} ({status}){marker}")
-        L.append("")
-        if skip:
-            L.append(f"STRICT SKIP: {reason}")
-            L.append("")
-            L.append(f"NO ACTION TODAY. Continue holding base through EOM ({state.get('eom_date')}).")
-        else:
-            L.append(f"Lagger {lagger} passes SMA50 gate -> Signal asset: {sig}")
-            L.append("")
-            L.append("EXECUTE AT TODAY'S CLOSE (MOC):")
-            L.append(f"  -> SELL ALL base positions (equities + GLD)")
-            L.append(f"  -> BUY 100% {sig}")
-    L.append("")
-    if not skip:
-        L.append(f"Hold {sig} until EOM ({state.get('eom_date')}), then rotate back to base.")
-        L.append("")
-        L.append("Submit MOC orders before 3:50 PM ET. Fallback: after-hours if missed.")
-    L.append(RJ_HEADER_BAR)
-    return subj, "\n".join(L)
-
-
-def _rj_render_eom(state):
-    subj = "[ACTION REQUIRED] Robot James EOM - Rotate back to base by 3:50 PM"
-    L = [RJ_HEADER_BAR,
-         "ROBOT JAMES - EOM: ROTATE BACK TO BASE (MOC by 3:50 PM ET)",
-         RJ_HEADER_BAR, ""]
-    actual = state.get('actual_overlay') or state.get('projected_overlay')
-    if actual and actual.get('strict_skip'):
-        L.append("No overlay was active this month (strict skip at TD15).")
-        L.append("You were in base all month. NO ACTION REQUIRED AT EOM.")
-        L.append("")
-        L.append("Tomorrow is next month's TD1 - new base weights will fire.")
-    else:
-        held = actual.get('signal_asset') if actual else 'signal asset'
-        L.append(f"Currently holding: 100% {held} (since TD15)")
-        L.append("")
-        L.append("EXECUTE AT TODAY'S CLOSE (MOC):")
-        L.append(f"  -> SELL ALL {held}")
-        L.append(f"  -> Sit in cash overnight; next month's TD1 sets new base")
-    L.append("")
-    L.append("Submit MOC orders before 3:50 PM ET. Fallback: after-hours if missed.")
-    L.append(RJ_HEADER_BAR)
-    return subj, "\n".join(L)
-
-
-def _rj_render_hold(state):
-    current_td = state['current_td']
-    total_tds = state['total_tds_this_month']
-    next_date = state['action']['next_decision_date']
-    next_type = state['action']['next_decision_type']
-    days_until = state['action']['days_until_next_decision']
-    in_overlay = (current_td > 15)
-    pb = state.get('projected_base', {})
-    ov = state.get('actual_overlay') or state.get('projected_overlay', {})
-    if in_overlay:
-        if ov and ov.get('strict_skip'):
-            pos = "BASE (strict skip this month)"
-        elif ov and ov.get('signal_asset'):
-            pos = f"100% {ov['signal_asset']}"
-        else:
-            pos = "BASE"
-    else:
-        if pb.get('unavailable'):
-            pos = f"UNAVAILABLE ({pb['unavailable']})"
-        elif pb.get('rules_agree'):
-            pos = f"60% {pb.get('agree_ticker')} + 40% GLD"
-        elif pb.get('mom_pick') and pb.get('below_sma_pick'):
-            pos = f"30% {pb['mom_pick']} + 30% {pb['below_sma_pick']} + 40% GLD"
-        else:
-            pos = "BASE"
-    L = [RJ_HEADER_BAR,
-         f"ROBOT JAMES - HOLDING (TD {current_td} of {total_tds})",
-         RJ_HEADER_BAR,
-         f"Current position: {pos}", ""]
-    if not in_overlay and ov:
-        L.append("If TD15 were today (projection):")
-        for t, v in sorted(ov.get('mtd_values', {}).items(), key=lambda x: x[1]):
-            marker = " <- current lagger" if t == ov.get('lagger') else ""
-            L.append(f"  {t} MTD: {_rj_fmt_pct(v)}{marker}")
-        if ov.get('strict_skip'):
-            L.append(f"  -> Would STRICT SKIP: {ov.get('skip_reason')}")
-        elif ov.get('signal_asset'):
-            L.append(f"  -> Would rotate to: {ov.get('signal_asset')}")
-        L.append("")
-    elif in_overlay and state.get('actual_overlay'):
-        a = state['actual_overlay']
-        L.append(f"Overlay triggered TD15 ({state.get('td15_date')}):")
-        L.append(f"  Lagger was: {a.get('lagger')} -> {a.get('signal_asset') or 'SKIP'}")
-        L.append("")
-    if next_date:
-        L.append(f"Next decision: {next_type} on {next_date} ({days_until} days)")
-    L.append(RJ_HEADER_BAR)
-    return "", "\n".join(L)
-
-
-def rj_render_postclose(state, close_prices):
-    """Post-close confirmation block (4:05 PM email only, only on action days)."""
-    if state is None:
-        return ""
-    atype = state['action']['type']
-    if atype == 'HOLD':
-        return ""
-    L = [RJ_HEADER_BAR,
-         f"ROBOT JAMES - POST-CLOSE CONFIRMATION ({atype})",
-         RJ_HEADER_BAR, ""]
-    if atype == 'TD1_SET_BASE':
-        pb = state['projected_base']
-        L.append("Base weights should now be:")
-        for t, w in pb['weights'].items():
-            cp = close_prices.get(t)
-            px = f"${cp:.2f}" if cp else "n/a"
-            L.append(f"  {t}: {w*100:.0f}%  (close {px})")
-        gp = close_prices.get('GLD')
-        gldpx = f"${gp:.2f}" if gp else "n/a"
-        L.append(f"  GLD: {pb['gld_weight']*100:.0f}%  (close {gldpx})")
-    elif atype == 'TD15_OVERLAY':
-        ov = state.get('projected_overlay') or state.get('actual_overlay')
-        if ov and not ov.get('strict_skip'):
-            sa = ov['signal_asset']
-            cp = close_prices.get(sa)
-            px = f"${cp:.2f}" if cp else "n/a"
-            L.append(f"Should now hold 100% {sa}")
-            L.append(f"  {sa} close today: {px}")
-        else:
-            L.append("Strict skip confirmed - still in base.")
-    elif atype == 'EOM_ROTATE_BACK':
-        L.append("Position rotated out of overlay. Next TD1 sets new base.")
-    L.append("")
-    L.append("Verify your actual fills vs above close prices.")
-    L.append(RJ_HEADER_BAR)
-    return "\n".join(L)
-
 
 # =============================================================================
 # CALCULATIONS
@@ -2119,7 +1589,7 @@ Final confirmation email will be sent at 4:05 PM ET.
     return body
 
 
-def write_state_json(alerts, status, mode, hormuz_data=None, rj_state=None,
+def write_state_json(alerts, status, mode, hormuz_data=None,
                      composer_summary=None, path='dashboard_state.json'):
     """
     Serialize current signal state to JSON for external consumers.
@@ -2168,18 +1638,6 @@ def write_state_json(alerts, status, mode, hormuz_data=None, rj_state=None,
             'ema21':              _safe_num(ind.get('ema21'), 2),
             'pct_above_sma200':   _safe_num(ind.get('pct_above_sma200'), 2),
         }
-
-    # Robot James snapshot (subset of full state, enough for dashboard reads)
-    if rj_state is not None:
-        try:
-            state['robot_james'] = {
-                'current_td': rj_state.get('current_td'),
-                'total_tds_this_month': rj_state.get('total_tds_this_month'),
-                'action_type': (rj_state.get('action') or {}).get('type'),
-                'phase': rj_state.get('phase'),
-            }
-        except Exception:
-            pass
 
     # Hormuz snapshot (top-line numbers only)
     if hormuz_data is not None:
@@ -2353,8 +1811,6 @@ def main():
         'VOOV', 'VOOG', 'VTV', 'QQQE',
         # Energy
         'XLE', 'XLF',
-        # Robot James overlay (leveraged bonds)
-        'TMF',
         # Equal-weight S&P 500 (for SIGNAL GROUP 13 z-score ratios)
         'RSP',
         # Merged Leveraged Triggers symphony legs (Group 15 visibility)
@@ -2401,31 +1857,6 @@ def main():
     except Exception as e:
         print(f"[Hormuz] unexpected error: {e}")
     
-    # =========================================================================
-    # ROBOT JAMES STATE
-    # =========================================================================
-    rj_state = None
-    rj_subj_override = ""
-    rj_block = ""
-    rj_postclose_block = ""
-    try:
-        rj_state = rj_compute_state(data)
-        if rj_state is not None:
-            rj_write_state(rj_state)
-            if IS_PRECLOSE_LIKE:
-                rj_subj_override, rj_block = rj_render_block(rj_state)
-            else:
-                # Post-close: confirmation block on action days only
-                close_prices = {}
-                for t in ['TMF', 'TQQQ', 'UPRO', 'SOXL', 'SPY', 'QQQ', 'SMH', 'GLD']:
-                    if t in data and len(data[t]) > 0:
-                        close_prices[t] = safe_float(data[t]['Close'].iloc[-1])
-                rj_postclose_block = rj_render_postclose(rj_state, close_prices)
-            print(f"[RJ] TD {rj_state['current_td']}/{rj_state['total_tds_this_month']} "
-                  f"action={rj_state['action']['type']}")
-    except Exception as e:
-        print(f"[RJ] Error computing state: {e}")
-
     # =========================================================================
     # COMPOSER DRY-RUN PREVIEW
     # =========================================================================
@@ -2487,10 +1918,7 @@ def main():
         mode_str = 'close'
 
     # Subject line
-    if rj_subj_override:
-        # RJ action day -- RJ subject wins
-        subject = rj_subj_override
-    elif alerts:
+    if alerts:
         buy_count = len([a for a in alerts if a[2] == 'buy'])
         exit_count = len([a for a in alerts if a[2] in ['exit', 'short']])
         if exit_count > 0:
@@ -2506,13 +1934,8 @@ def main():
     else:
         subject = f"📊 [{timing_label}] Market Signals: No Alerts"
 
-    # Body: prepend RJ block (preclose action OR hold-day info) or postclose confirmation
-    # Then Hormuz intel block (if available)
+    # Body: Hormuz intel block (if available), then Composer preview
     body_prefix = ""
-    if rj_block:
-        body_prefix = rj_block + "\n\n"
-    elif rj_postclose_block:
-        body_prefix = rj_postclose_block + "\n\n"
     if hormuz_block:
         body_prefix += hormuz_block + "\n"
     if composer_block:
@@ -2523,7 +1946,6 @@ def main():
     try:
         write_state_json(alerts, status, mode_str,
                          hormuz_data=hormuz_data,
-                         rj_state=rj_state,
                          composer_summary=composer_summary)
     except Exception as e:
         print(f"[STATE] Unexpected error writing state: {e}")
