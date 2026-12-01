@@ -1,6 +1,6 @@
 {
-  "generated_at_local": "2026-12-01T04:14:03.343409",
-  "generated_at_utc": "2026-12-01T04:14:03.343418Z",
+  "generated_at_local": "2026-12-01T05:18:28.342840",
+  "generated_at_utc": "2026-12-01T05:18:28.342848Z",
   "mode": "close",
   "summary": {
     "total_alerts": 4,
@@ -230,13 +230,13 @@
       "pct_above_sma200": 14.3
     },
     "BTC-USD": {
-      "price": 60458.22,
-      "rsi10": 33.7,
-      "rsi50": 38.7,
-      "sma200": 71505.59,
-      "sma50": 72854.37,
-      "ema21": 63859.62,
-      "pct_above_sma200": -15.45
+      "price": 60527.52,
+      "rsi10": 34.2,
+      "rsi50": 38.8,
+      "sma200": 71505.94,
+      "sma50": 72855.76,
+      "ema21": 63865.92,
+      "pct_above_sma200": -15.35
     },
     "AMD": {
       "price": 427.78,

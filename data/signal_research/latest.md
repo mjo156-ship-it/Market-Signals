@@ -1,6 +1,6 @@
 # Signal Research — 2026-12-01
 
-_Generated 2026-12-01T04:15:19+00:00 · 91 tickers · 1 firing · 6 approaching_
+_Generated 2026-12-01T05:19:35+00:00 · 91 tickers · 1 firing · 6 approaching_
 
 ## Firing today (backtest-gated)
 
