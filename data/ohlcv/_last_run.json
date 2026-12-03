@@ -1,10 +1,8 @@
 {
-  "timestamp": "2026-12-02T16:41:02.007377+00:00",
+  "timestamp": "2026-12-03T20:58:09.040588+00:00",
   "mode": "append",
   "succeeded": [
     "AMD",
-    "AMZN",
-    "AVGO",
     "BIL",
     "BND",
     "BOIL",
@@ -44,9 +42,7 @@
     "LABU",
     "LQD",
     "MNA",
-    "MSFT",
     "NAIL",
-    "NVDA",
     "OILU",
     "PSI",
     "PSQ",
@@ -58,12 +54,8 @@
     "SHY",
     "SLV",
     "SMH",
-    "SOXL",
     "SOXS",
     "SPHB",
-    "SPLV",
-    "SPMO",
-    "SPY",
     "SVXY",
     "TAIL",
     "TECL",
@@ -71,7 +63,6 @@
     "TMF",
     "TMV",
     "TPOR",
-    "TQQQ",
     "UCO",
     "UGA",
     "UPRO",
@@ -81,81 +72,85 @@
     "UVXY",
     "VIXM",
     "VIXY",
-    "VOO",
     "VOOG",
     "VOOV",
-    "VT",
     "VTV",
     "XLE",
     "XLF",
     "XLP",
     "XLU",
-    "XLV",
     "XLY",
     "YINN"
   ],
-  "skipped": [],
+  "skipped": [
+    "AMZN",
+    "AVGO",
+    "MSFT",
+    "NVDA",
+    "SOXL",
+    "SPLV",
+    "SPMO",
+    "SPY",
+    "TQQQ",
+    "VOO",
+    "VT",
+    "XLV"
+  ],
   "failed": [],
   "warnings": [
     {
-      "ticker": "AMD",
-      "yf_close": 456.73,
-      "snapshot_price": 460.06,
-      "pct_diff": 0.724
-    },
-    {
-      "ticker": "BOIL",
-      "yf_close": 17.265,
-      "snapshot_price": 17.12,
-      "pct_diff": 0.847
+      "ticker": "FNGO",
+      "yf_close": 119.35,
+      "snapshot_price": 120.93,
+      "pct_diff": 1.307
     },
     {
       "ticker": "KOLD",
-      "yf_close": 29.185,
-      "snapshot_price": 29.42,
-      "pct_diff": 0.799
+      "yf_close": 26.565,
+      "snapshot_price": 26.39,
+      "pct_diff": 0.663
     },
     {
       "ticker": "KORU",
-      "yf_close": 7.6901,
-      "snapshot_price": 7.78,
-      "pct_diff": 1.156
+      "yf_close": 8.94,
+      "snapshot_price": 8.78,
+      "pct_diff": 1.822
     },
     {
-      "ticker": "LABU",
-      "yf_close": 265.87,
-      "snapshot_price": 263.67,
-      "pct_diff": 0.834
+      "ticker": "SMH",
+      "yf_close": 468.795,
+      "snapshot_price": 466.04,
+      "pct_diff": 0.591
     },
     {
-      "ticker": "NAIL",
-      "yf_close": 33.4539,
-      "snapshot_price": 33.12,
-      "pct_diff": 1.008
+      "ticker": "SOXS",
+      "yf_close": 38.9762,
+      "snapshot_price": 39.91,
+      "pct_diff": 2.34
     },
     {
-      "ticker": "UCO",
-      "yf_close": 52.0857,
-      "snapshot_price": 52.63,
-      "pct_diff": 1.034
+      "ticker": "TECL",
+      "yf_close": 126.025,
+      "snapshot_price": 124.9,
+      "pct_diff": 0.901
     },
     {
       "ticker": "UVXY",
-      "yf_close": 18.38,
-      "snapshot_price": 18.48,
-      "pct_diff": 0.541
+      "yf_close": 17.9,
+      "snapshot_price": 18.07,
+      "pct_diff": 0.941
     },
     {
-      "ticker": "YINN",
-      "yf_close": 19.27,
-      "snapshot_price": 19.39,
-      "pct_diff": 0.619
+      "ticker": "VIXY",
+      "yf_close": 18.32,
+      "snapshot_price": 18.42,
+      "pct_diff": 0.543
     }
   ],
   "counts": {
     "total": 91,
-    "ok": 91,
-    "skipped": 0,
+    "ok": 79,
+    "skipped": 12,
     "failed": 0
   }
 }
