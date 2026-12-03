@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T16:06:50+00:00",
+  "generated_at_utc": "2026-12-03T16:59:35+00:00",
   "data_through": "2026-12-03",
   "universe_size": 91,
   "excluded_tickers": [],
@@ -10,190 +10,12 @@
   },
   "summary": {
     "n_results": 0,
-    "n_watchlist": 6,
+    "n_watchlist": 5,
     "by_family": {},
     "by_mode": {}
   },
   "results": [],
   "watchlist": [
-    {
-      "family": "macro_ratio",
-      "name": "CPER/GLD ratio z<-2 (depressed)",
-      "ticker": "CPER",
-      "suggested_instrument": "CPER",
-      "direction": "long",
-      "horizon_days": 20,
-      "mode": "manual_swing",
-      "today_value": "copper/gold growth-vs-fear proxy; z=-1.74",
-      "backtest": {
-        "n": 31,
-        "win_rate": 0.71,
-        "avg_return": 0.0143,
-        "median_return": 0.0145,
-        "baseline_return": 0.004,
-        "baseline_win_rate": 0.5304,
-        "edge": 0.0102,
-        "fired_today": false,
-        "events": [
-          {
-            "date": "2014-02-20",
-            "i": 390,
-            "ret": -0.07647
-          },
-          {
-            "date": "2015-01-14",
-            "i": 570,
-            "ret": 0.04374
-          },
-          {
-            "date": "2018-03-22",
-            "i": 1273,
-            "ret": 0.03731
-          },
-          {
-            "date": "2018-04-04",
-            "i": 1281,
-            "ret": 0.01302
-          },
-          {
-            "date": "2018-07-06",
-            "i": 1341,
-            "ret": -0.02191
-          },
-          {
-            "date": "2018-07-11",
-            "i": 1344,
-            "ret": 0.00115
-          },
-          {
-            "date": "2018-07-19",
-            "i": 1350,
-            "ret": -0.03743
-          },
-          {
-            "date": "2018-12-31",
-            "i": 1462,
-            "ret": 0.05657
-          },
-          {
-            "date": "2019-01-07",
-            "i": 1466,
-            "ret": 0.07234
-          },
-          {
-            "date": "2019-06-21",
-            "i": 1581,
-            "ret": 0.01188
-          },
-          {
-            "date": "2019-07-02",
-            "i": 1588,
-            "ret": 0.0024
-          },
-          {
-            "date": "2019-07-09",
-            "i": 1592,
-            "ret": -0.0219
-          },
-          {
-            "date": "2019-08-02",
-            "i": 1610,
-            "ret": -0.00744
-          },
-          {
-            "date": "2019-08-20",
-            "i": 1622,
-            "ret": 0.01363
-          },
-          {
-            "date": "2019-08-23",
-            "i": 1625,
-            "ret": 0.03149
-          },
-          {
-            "date": "2019-09-03",
-            "i": 1631,
-            "ret": 0.01514
-          },
-          {
-            "date": "2021-07-13",
-            "i": 2099,
-            "ret": 0.01445
-          },
-          {
-            "date": "2021-08-04",
-            "i": 2115,
-            "ret": -0.01133
-          },
-          {
-            "date": "2021-08-17",
-            "i": 2124,
-            "ret": 0.04651
-          },
-          {
-            "date": "2021-08-26",
-            "i": 2131,
-            "ret": 0.00847
-          },
-          {
-            "date": "2021-09-01",
-            "i": 2135,
-            "ret": -0.04316
-          },
-          {
-            "date": "2021-09-20",
-            "i": 2147,
-            "ret": 0.14116
-          },
-          {
-            "date": "2021-11-17",
-            "i": 2189,
-            "ret": 0.01472
-          },
-          {
-            "date": "2022-05-06",
-            "i": 2306,
-            "ret": 0.04388
-          },
-          {
-            "date": "2022-06-16",
-            "i": 2334,
-            "ret": -0.19444
-          },
-          {
-            "date": "2024-07-18",
-            "i": 2857,
-            "ret": -0.02149
-          },
-          {
-            "date": "2024-08-16",
-            "i": 2878,
-            "ret": 0.02107
-          },
-          {
-            "date": "2024-08-20",
-            "i": 2880,
-            "ret": 0.02068
-          },
-          {
-            "date": "2024-09-03",
-            "i": 2889,
-            "ret": 0.12289
-          },
-          {
-            "date": "2024-09-06",
-            "i": 2892,
-            "ret": 0.12515
-          },
-          {
-            "date": "2025-08-01",
-            "i": 3117,
-            "ret": 0.02031
-          }
-        ]
-      },
-      "score": 0.0568
-    },
     {
       "family": "volatility_breakout",
       "name": "Donchian 52-week breakout",
@@ -2310,7 +2132,7 @@
       "direction": "long",
       "horizon_days": 5,
       "mode": "composer_ready",
-      "today_value": "%B 0.03",
+      "today_value": "%B 0.06",
       "backtest": {
         "n": 147,
         "win_rate": 0.605,
@@ -6200,7 +6022,7 @@
           {
             "date": "2026-11-04",
             "i": 6106,
-            "ret": -0.00485
+            "ret": -0.00479
           }
         ]
       },
@@ -6214,7 +6036,7 @@
       "direction": "long",
       "horizon_days": 20,
       "mode": "composer_ready",
-      "today_value": "close 36.75 vs 52w high 37.19",
+      "today_value": "close 36.77 vs 52w high 37.19",
       "backtest": {
         "n": 47,
         "win_rate": 0.681,
