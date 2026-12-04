@@ -1,6 +1,6 @@
 {
-  "generated_at_local": "2026-12-04T21:40:12.855824",
-  "generated_at_utc": "2026-12-04T21:40:12.855833Z",
+  "generated_at_local": "2026-12-04T22:15:52.556106",
+  "generated_at_utc": "2026-12-04T22:15:52.556115Z",
   "mode": "close",
   "summary": {
     "total_alerts": 7,
@@ -16,7 +16,7 @@
     },
     {
       "title": "\ud83d\udfe1 BTC OVERSOLD",
-      "message": "BTC RSI=10.9 < 30 (wait for UVXY < 40 for better signal)",
+      "message": "BTC RSI=11.0 < 30 (wait for UVXY < 40 for better signal)",
       "category": "watch"
     },
     {
@@ -245,13 +245,13 @@
       "pct_above_sma200": 11.16
     },
     "BTC-USD": {
-      "price": 48041.81,
-      "rsi10": 10.9,
-      "rsi50": 30.9,
-      "sma200": 71039.54,
-      "sma50": 70650.53,
-      "ema21": 60782.61,
-      "pct_above_sma200": -32.37
+      "price": 48182.05,
+      "rsi10": 11.0,
+      "rsi50": 31.0,
+      "sma200": 71040.24,
+      "sma50": 70653.34,
+      "ema21": 60795.36,
+      "pct_above_sma200": -32.18
     },
     "AMD": {
       "price": 451.14,
