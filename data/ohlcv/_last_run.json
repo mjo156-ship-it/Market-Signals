@@ -1,7 +1,8 @@
 {
-  "timestamp": "2026-12-05T02:51:35.500446+00:00",
+  "timestamp": "2026-12-05T03:47:38.379827+00:00",
   "mode": "append",
-  "succeeded": [
+  "succeeded": [],
+  "skipped": [
     "AMD",
     "AMZN",
     "AVGO",
@@ -94,20 +95,12 @@
     "XLY",
     "YINN"
   ],
-  "skipped": [],
   "failed": [],
-  "warnings": [
-    {
-      "ticker": "BTC-USD",
-      "yf_close": 43682.2109,
-      "snapshot_price": 44741.9,
-      "pct_diff": 2.368
-    }
-  ],
+  "warnings": [],
   "counts": {
     "total": 91,
-    "ok": 91,
-    "skipped": 0,
+    "ok": 0,
+    "skipped": 91,
     "failed": 0
   }
 }
