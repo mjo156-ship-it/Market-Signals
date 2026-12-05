@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-04T10:36:41.402035+00:00",
+  "timestamp": "2026-12-05T02:51:35.500446+00:00",
   "mode": "append",
   "succeeded": [
     "AMD",
@@ -99,75 +99,9 @@
   "warnings": [
     {
       "ticker": "BTC-USD",
-      "yf_close": 51591.6406,
-      "snapshot_price": 52138.68,
-      "pct_diff": 1.049
-    },
-    {
-      "ticker": "EURL",
-      "yf_close": 39.9,
-      "snapshot_price": 40.12,
-      "pct_diff": 0.548
-    },
-    {
-      "ticker": "FNGO",
-      "yf_close": 119.631,
-      "snapshot_price": 120.93,
-      "pct_diff": 1.074
-    },
-    {
-      "ticker": "KORU",
-      "yf_close": 8.84,
-      "snapshot_price": 8.78,
-      "pct_diff": 0.683
-    },
-    {
-      "ticker": "SMH",
-      "yf_close": 469.17,
-      "snapshot_price": 466.04,
-      "pct_diff": 0.672
-    },
-    {
-      "ticker": "SOXL",
-      "yf_close": 47.62,
-      "snapshot_price": 46.62,
-      "pct_diff": 2.145
-    },
-    {
-      "ticker": "SOXS",
-      "yf_close": 38.84,
-      "snapshot_price": 39.91,
-      "pct_diff": 2.681
-    },
-    {
-      "ticker": "TECL",
-      "yf_close": 126.15,
-      "snapshot_price": 124.9,
-      "pct_diff": 1.001
-    },
-    {
-      "ticker": "TQQQ",
-      "yf_close": 53.67,
-      "snapshot_price": 53.23,
-      "pct_diff": 0.827
-    },
-    {
-      "ticker": "UVXY",
-      "yf_close": 17.81,
-      "snapshot_price": 18.07,
-      "pct_diff": 1.439
-    },
-    {
-      "ticker": "VIXM",
-      "yf_close": 27.28,
-      "snapshot_price": 27.43,
-      "pct_diff": 0.547
-    },
-    {
-      "ticker": "VIXY",
-      "yf_close": 18.29,
-      "snapshot_price": 18.42,
-      "pct_diff": 0.706
+      "yf_close": 43682.2109,
+      "snapshot_price": 44741.9,
+      "pct_diff": 2.368
     }
   ],
   "counts": {
