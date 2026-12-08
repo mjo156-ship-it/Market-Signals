@@ -1,6 +1,6 @@
 # 🏖️ Ocean Grove STR Opportunity Report
 
-**Week of 2026-11-30**  ·  Ocean Grove, NJ (Neptune Township, Monmouth County)  ·  generated 2026-12-01 00:01 UTC
+**Week of 2026-12-07**  ·  Ocean Grove, NJ (Neptune Township, Monmouth County)  ·  generated 2026-12-08 00:27 UTC
 
 > 📈 **STR revenue: built-in seasonal model** — STR revenue from the built-in seasonal model. Optionally drop AirDNA MarketMinder figures into data/ocean_grove/airdna_market.json to calibrate to real market data.
 
@@ -8,59 +8,76 @@
 
 - **14** listings assessed
 - **14** can break even on an annual operating basis net of tax when **unlevered** (the asset covers operating costs after tax)
-- **0** self-fund every year as **financed** at 25% down / 6.5% (strict sustained break-even)
+- **1** self-fund every year as **financed** at 25% down / 6.5% (strict sustained break-even)
 - **14** break even in the **purchase year** net of tax, with bonus depreciation on the cost-segregated share of the building
-- Median list price **$1,095,056** · median gross STR revenue **$87,693** · median NOI **$11,226** · median break-even down payment **80.8%**
-- **Week over week** (vs. 2026-11-23): 🆕 **0** new · 🔻 **1** price drop(s)
+- Median list price **$1,039,000** · median gross STR revenue **$87,693** · median NOI **$17,010** · median break-even down payment **73.1%**
+- **Week over week** (vs. 2026-11-30): 🆕 **1** new · 🔻 **1** price drop(s)
 
 > **Read this first.** Bonus depreciation is applied only to the share of the building a cost-segregation study would carve out (see Assumptions), so the purchase-year tax benefit is modest. Revenue, expenses and property tax are model estimates, not listing data. The two columns that matter are **stabilized after-tax cash flow** (does it self-fund every year?) and the **break-even down payment** (how much equity it takes to get there). Lower list price / higher-yield units come closest.
 
-## 📆 Week-over-week changes — vs. week of 2026-11-23
+## 📆 Week-over-week changes — vs. week of 2026-11-30
 
-🆕 **0 new** · 🔻 **1 price drop(s)**
+🆕 **1 new** · 🔻 **1 price drop(s)**
 
 **🔻 Price drops**
 
 | Property | Type | Prior | Now | Change |
 |---|---|--:|--:|--:|
-| 144 Embury Ave, Ocean Grove, NJ 07756 | Single Family | $799,900 | $769,900 | -$30,000 (-3.8%) |
+| 120 Main Ave, Ocean Grove, NJ 07756 | Single Family | $699,000 | $649,000 | -$50,000 (-7.1%) |
+
+**🆕 New this week**
+
+| Property | Type | Bd | List |
+|---|---|--:|--:|
+| 81 Pilgrim Pathway, Ocean Grove, NJ 07756 | Single Family | 5 | $999,000 |
 
 ## 🚩 Break-even flags
 
-_No listing self-funds every year at the assumed financing (25% down / 6.5%)._ Below are the closest to annual operating break-even — ranked by stabilized after-tax cash flow and the equity needed to self-fund.
+**Self-funding as financed** — break even on an annual operating basis every year, net of tax, at the assumed financing (strongest signal):
 
-| Property | Type | Bd | List | Stabilized after-tax CF | Break-even down | Yrs funded by yr-1 shield |
-|---|---|--:|--:|--:|--:|--:|
-| 107 Abbott Ave, Ocean Grove, NJ 07756 | Multi-Family | 5 | $1,079,000 | -$3,908 | 44.4% | 12 |
-| 126 Franklin Ave, Ocean Grove, NJ 07756 | Single Family | 4 | $869,000 | -$5,710 | 50.1% | 6 |
-| 106 Broadway, Ocean Grove, NJ 07756 | Single Family | 5 | $1,145,000 | -$7,461 | 50.0% | 6 |
-| 120 Main Ave, Ocean Grove, NJ 07756 | Single Family | 3 | $699,000 | -$8,356 | 60.5% | 3 |
-| 130 Heck Ave, Ocean Grove, NJ 07756 | Multi-Family | 2 | $600,000 | -$10,891 | 72.4% | 2 |
+| Property | Type | Bd | List | Stabilized after-tax CF | Break-even down |
+|---|---|--:|--:|--:|--:|
+| 81 Pilgrim Pathway, Ocean Grove, NJ 07756 | Single Family | 5 | $999,000 | $400 | 36.7% |
 
 ## All listings — ranked by stabilized after-tax cash flow (financed)
 
 | # | Property | WoW | Bd/Ba | List | Gross STR | NOI | Cap | Pre-tax CF | Yr-1 after-tax | Stabilized after-tax | BE down | Rating |
 |--:|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|---|
-| 1 | 107 Abbott Ave, Ocean Grove, NJ 07756 | — | 5/3 | $1,079,000 | $130,796 | $49,429 | 4.6% | -$11,951 | $44,000 | -$3,908 | 44.4% | 🟢 Break-even over hold (depreciation-funded) |
-| 2 | 126 Franklin Ave, Ocean Grove, NJ 07756 | — | 4/2 | $869,000 | $101,070 | $35,740 | 4.1% | -$13,694 | $32,873 | -$5,710 | 50.1% | 🟢 Break-even over hold (depreciation-funded) |
-| 3 | 106 Broadway, Ocean Grove, NJ 07756 | — | 5/2 | $1,145,000 | $130,796 | $47,191 | 4.1% | -$17,944 | $43,377 | -$7,461 | 50.0% | 🟢 Break-even over hold (depreciation-funded) |
-| 4 | 120 Main Ave, Ocean Grove, NJ 07756 | — | 3/2 | $699,000 | $74,316 | $22,776 | 3.3% | -$16,987 | $22,680 | -$8,356 | 60.5% | 🔴 Cash-flow negative |
-| 5 | 130 Heck Ave, Ocean Grove, NJ 07756 | — | 2/2 | $600,000 | $56,480 | $13,647 | 2.3% | -$20,485 | $15,749 | -$10,891 | 72.4% | 🔴 Cash-flow negative |
-| 6 | 66 Whitefield Ave, Apt 125, Ocean Grove, NJ 07756 | — | 1/1 | $449,000 | $41,617 | $4,483 | 1.0% | -$21,059 | $8,176 | -$11,760 | 87.9% | 🔴 Cash-flow negative |
-| 7 | 144 Embury Ave, Ocean Grove, NJ 07756 | 🔻 -$30,000 (-3.8%) | 3/3 | $769,900 | $74,316 | $20,373 | 2.6% | -$23,424 | $22,011 | -$12,173 | 67.9% | 🔴 Cash-flow negative |
-| 8 | 79 Stockton Ave, Ocean Grove, NJ 07756 | — | 4/2.5 | $1,175,000 | $101,070 | $25,367 | 2.2% | -$41,474 | $29,985 | -$22,185 | 73.8% | 🔴 Cash-flow negative |
-| 9 | 107 Asbury Ave, Ocean Grove, NJ 07756 | — | 2/1.5 | $825,000 | $56,480 | $6,019 | 0.7% | -$40,912 | $13,625 | -$23,005 | 91.1% | 🔴 Cash-flow negative |
-| 10 | 97 Asbury Ave, Ocean Grove, NJ 07756 | — | 3/3 | $1,111,111 | $74,316 | $8,805 | 0.8% | -$54,402 | $18,790 | -$30,544 | 90.4% | 🔴 Cash-flow negative |
-| 11 | 42 Ocean Pathway, Ocean Grove, NJ 07756 | — | 3/2.5 | $1,599,000 | $74,316 | -$7,734 | -0.5% | -$98,695 | $14,185 | -$56,811 | — | 🔴 Cash-flow negative |
-| 12 | 39 Pitman Ave, Ocean Grove, NJ 07756 | — | 4/4 | $2,500,000 | $101,070 | -$19,551 | -0.8% | -$161,766 | $17,478 | -$93,522 | — | 🔴 Cash-flow negative |
-| 13 | 30 Central Ave, Ocean Grove, NJ 07756 | — | 4/4.5 | $2,750,000 | $101,070 | -$28,026 | -1.0% | -$184,463 | $15,119 | -$106,981 | — | 🔴 Cash-flow negative |
-| 14 | 26 Lake Ave, Ocean Grove, NJ 07756 | — | 5/6 | $2,995,000 | $130,796 | -$15,523 | -0.5% | -$185,897 | $25,916 | -$107,062 | — | 🔴 Cash-flow negative |
+| 1 | 81 Pilgrim Pathway, Ocean Grove, NJ 07756 | 🆕 new | 5/3 | $999,000 | $130,796 | $52,141 | 5.2% | -$4,688 | $44,755 | $400 | 36.7% | ✅ Sustainable break-even |
+| 2 | 107 Abbott Ave, Ocean Grove, NJ 07756 | — | 5/3 | $1,079,000 | $130,796 | $49,429 | 4.6% | -$11,951 | $44,000 | -$3,908 | 44.4% | 🟢 Break-even over hold (depreciation-funded) |
+| 3 | 120 Main Ave, Ocean Grove, NJ 07756 | 🔻 -$50,000 (-7.1%) | 3/2 | $649,000 | $74,316 | $24,471 | 3.8% | -$12,448 | $23,152 | -$5,664 | 54.2% | 🟢 Break-even over hold (depreciation-funded) |
+| 4 | 126 Franklin Ave, Ocean Grove, NJ 07756 | — | 4/2 | $869,000 | $101,070 | $35,740 | 4.1% | -$13,694 | $32,873 | -$5,710 | 50.1% | 🟢 Break-even over hold (depreciation-funded) |
+| 5 | 106 Broadway, Ocean Grove, NJ 07756 | — | 5/2 | $1,145,000 | $130,796 | $47,191 | 4.1% | -$17,944 | $43,377 | -$7,461 | 50.0% | 🟢 Break-even over hold (depreciation-funded) |
+| 6 | 130 Heck Ave, Ocean Grove, NJ 07756 | — | 2/2 | $600,000 | $56,480 | $13,647 | 2.3% | -$20,485 | $15,749 | -$10,891 | 72.4% | 🔴 Cash-flow negative |
+| 7 | 66 Whitefield Ave, Apt 125, Ocean Grove, NJ 07756 | — | 1/1 | $449,000 | $41,617 | $4,483 | 1.0% | -$21,059 | $8,176 | -$11,760 | 87.9% | 🔴 Cash-flow negative |
+| 8 | 144 Embury Ave, Ocean Grove, NJ 07756 | — | 3/3 | $769,900 | $74,316 | $20,373 | 2.6% | -$23,424 | $22,011 | -$12,173 | 67.9% | 🔴 Cash-flow negative |
+| 9 | 79 Stockton Ave, Ocean Grove, NJ 07756 | — | 4/2.5 | $1,175,000 | $101,070 | $25,367 | 2.2% | -$41,474 | $29,985 | -$22,185 | 73.8% | 🔴 Cash-flow negative |
+| 10 | 107 Asbury Ave, Ocean Grove, NJ 07756 | — | 2/1.5 | $825,000 | $56,480 | $6,019 | 0.7% | -$40,912 | $13,625 | -$23,005 | 91.1% | 🔴 Cash-flow negative |
+| 11 | 97 Asbury Ave, Ocean Grove, NJ 07756 | — | 3/3 | $1,111,111 | $74,316 | $8,805 | 0.8% | -$54,402 | $18,790 | -$30,544 | 90.4% | 🔴 Cash-flow negative |
+| 12 | 42 Ocean Pathway, Ocean Grove, NJ 07756 | — | 3/2.5 | $1,599,000 | $74,316 | -$7,734 | -0.5% | -$98,695 | $14,185 | -$56,811 | — | 🔴 Cash-flow negative |
+| 13 | 39 Pitman Ave, Ocean Grove, NJ 07756 | — | 4/4 | $2,500,000 | $101,070 | -$19,551 | -0.8% | -$161,766 | $17,478 | -$93,522 | — | 🔴 Cash-flow negative |
+| 14 | 30 Central Ave, Ocean Grove, NJ 07756 | — | 4/4.5 | $2,750,000 | $101,070 | -$28,026 | -1.0% | -$184,463 | $15,119 | -$106,981 | — | 🔴 Cash-flow negative |
 
 ## Property detail
 
+### 81 Pilgrim Pathway, Ocean Grove, NJ 07756 — ✅ Sustainable break-even
+
+Single Family · 5 bd / 3 ba · 2,094 sqft · list **$999,000**  
+[listing](https://www.rentcast.io/property/81-Pilgrim-Pathway,-Ocean-Grove,-NJ-07756)
+
+- **Gross STR revenue:** $130,796/yr (peak $8,800/wk · basis: seasonal model)
+- **Operating expenses:** $78,655/yr (mgmt $19,619, tax $17,882, ins $5,994, maint $9,990, utils $4,800)
+- **NOI:** $52,141/yr · cap rate 5.2% · gross yield 13.1%
+- **Debt service:** $56,829/yr (loan $749,250 @ 6.5%, yr-1 interest $48,455)
+- **Bonus depreciation (yr 1):** $119,880 (building basis $599,400 @ 100%; land $399,600 not depreciated)
+- **Financed operating income:** pre-tax -$4,688/yr → year-1 net of tax **$44,755** (tax benefit $49,443) → stabilized net of tax **$400**
+- **All-cash operating income:** pre-tax $52,141/yr → year-1 net of tax $83,656 → stabilized net of tax $39,301
+- **Cash-on-cash (pre-tax, financed):** -1.7% on $279,720 invested
+- **Break-even:** self-funds annually at **36.7% down**; sustained (never draws down).
+
 ### 107 Abbott Ave, Ocean Grove, NJ 07756 — 🟢 Break-even over hold (depreciation-funded)
 
-Multi-Family · 5 bd / 3 ba · 1,715 sqft · list **$1,079,000**  
+Single Family · 5 bd / 3 ba · 1,715 sqft · list **$1,079,000**  
 [listing](https://www.rentcast.io/property/107-Abbott-Ave,-Ocean-Grove,-NJ-07756)
 
 - **Gross STR revenue:** $130,796/yr (peak $8,800/wk · basis: seasonal model)
@@ -72,6 +89,21 @@ Multi-Family · 5 bd / 3 ba · 1,715 sqft · list **$1,079,000**
 - **All-cash operating income:** pre-tax $49,429/yr → year-1 net of tax $86,016 → stabilized net of tax $38,109
 - **Cash-on-cash (pre-tax, financed):** -4.0% on $302,120 invested
 - **Break-even:** self-funds annually at **44.4% down**; as financed, the year-1 tax windfall funds ~**12 years** of operating losses before the cumulative position turns negative.
+
+### 120 Main Ave, Ocean Grove, NJ 07756 — 🟢 Break-even over hold (depreciation-funded)
+
+Single Family · 3 bd / 2 ba · 1,272 sqft · list **$649,000**  
+[listing](https://www.rentcast.io/property/120-Main-Ave,-Ocean-Grove,-NJ-07756)
+
+- **Gross STR revenue:** $74,316/yr (peak $5,000/wk · basis: seasonal model)
+- **Operating expenses:** $49,845/yr (mgmt $11,147, tax $11,617, ins $3,894, maint $6,490, utils $4,800)
+- **NOI:** $24,471/yr · cap rate 3.8% · gross yield 11.5%
+- **Debt service:** $36,919/yr (loan $486,750 @ 6.5%, yr-1 interest $31,479)
+- **Bonus depreciation (yr 1):** $77,880 (building basis $389,400 @ 100%; land $259,600 not depreciated)
+- **Financed operating income:** pre-tax -$12,448/yr → year-1 net of tax **$23,152** (tax benefit $35,600) → stabilized net of tax **-$5,664**
+- **All-cash operating income:** pre-tax $24,471/yr → year-1 net of tax $48,424 → stabilized net of tax $19,608
+- **Cash-on-cash (pre-tax, financed):** -6.9% on $181,720 invested
+- **Break-even:** self-funds annually at **54.2% down**; as financed, the year-1 tax windfall funds ~**5 years** of operating losses before the cumulative position turns negative.
 
 ### 126 Franklin Ave, Ocean Grove, NJ 07756 — 🟢 Break-even over hold (depreciation-funded)
 
@@ -102,21 +134,6 @@ Single Family · 5 bd / 2 ba · 2,290 sqft · list **$1,145,000**
 - **All-cash operating income:** pre-tax $47,191/yr → year-1 net of tax $87,963 → stabilized net of tax $37,125
 - **Cash-on-cash (pre-tax, financed):** -5.6% on $320,600 invested
 - **Break-even:** self-funds annually at **50.0% down**; as financed, the year-1 tax windfall funds ~**6 years** of operating losses before the cumulative position turns negative.
-
-### 120 Main Ave, Ocean Grove, NJ 07756 — 🔴 Cash-flow negative
-
-Single Family · 3 bd / 2 ba · 1,272 sqft · list **$699,000**  
-[listing](https://www.rentcast.io/property/120-Main-Ave,-Ocean-Grove,-NJ-07756)
-
-- **Gross STR revenue:** $74,316/yr (peak $5,000/wk · basis: seasonal model)
-- **Operating expenses:** $51,540/yr (mgmt $11,147, tax $12,512, ins $4,194, maint $6,990, utils $4,800)
-- **NOI:** $22,776/yr · cap rate 3.3% · gross yield 10.6%
-- **Debt service:** $39,763/yr (loan $524,250 @ 6.5%, yr-1 interest $33,904)
-- **Bonus depreciation (yr 1):** $83,880 (building basis $419,400 @ 100%; land $279,600 not depreciated)
-- **Financed operating income:** pre-tax -$16,987/yr → year-1 net of tax **$22,680** (tax benefit $39,667) → stabilized net of tax **-$8,356**
-- **All-cash operating income:** pre-tax $22,776/yr → year-1 net of tax $49,899 → stabilized net of tax $18,863
-- **Cash-on-cash (pre-tax, financed):** -8.7% on $195,720 invested
-- **Break-even:** self-funds annually at **60.5% down**; as financed, the year-1 tax windfall funds ~**3 years** of operating losses before the cumulative position turns negative.
 
 ### 130 Heck Ave, Ocean Grove, NJ 07756 — 🔴 Cash-flow negative
 
@@ -251,21 +268,6 @@ Single Family · 4 bd / 4.5 ba · 2,600 sqft · list **$2,750,000**
 - **Financed operating income:** pre-tax -$184,463/yr → year-1 net of tax **$15,119** (tax benefit $199,582) → stabilized net of tax **-$106,981**
 - **All-cash operating income:** pre-tax -$28,026/yr → year-1 net of tax $122,204 → stabilized net of tax $104
 - **Cash-on-cash (pre-tax, financed):** -24.0% on $770,000 invested
-- **Break-even:** self-funds annually at **— down**; as financed, the year-1 tax windfall funds ~**1 years** of operating losses before the cumulative position turns negative.
-
-### 26 Lake Ave, Ocean Grove, NJ 07756 — 🔴 Cash-flow negative
-
-Single Family · 5 bd / 6 ba · 3,448 sqft · list **$2,995,000**  
-[listing](https://www.rentcast.io/property/26-Lake-Ave,-Ocean-Grove,-NJ-07756)
-
-- **Gross STR revenue:** $130,796/yr (peak $8,800/wk · basis: seasonal model)
-- **Operating expenses:** $146,319/yr (mgmt $19,619, tax $53,610, ins $17,970, maint $29,950, utils $4,800)
-- **NOI:** -$15,523/yr · cap rate -0.5% · gross yield 4.4%
-- **Debt service:** $170,374/yr (loan $2,246,250 @ 6.5%, yr-1 interest $145,267)
-- **Bonus depreciation (yr 1):** $359,400 (building basis $1,797,000 @ 100%; land $1,198,000 not depreciated)
-- **Financed operating income:** pre-tax -$185,897/yr → year-1 net of tax **$25,916** (tax benefit $211,813) → stabilized net of tax **-$107,062**
-- **All-cash operating income:** pre-tax -$15,523/yr → year-1 net of tax $142,541 → stabilized net of tax $9,563
-- **Cash-on-cash (pre-tax, financed):** -22.2% on $838,600 invested
 - **Break-even:** self-funds annually at **— down**; as financed, the year-1 tax windfall funds ~**1 years** of operating losses before the cumulative position turns negative.
 
 ## Assumptions & methodology
