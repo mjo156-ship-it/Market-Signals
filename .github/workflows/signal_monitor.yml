@@ -1,28 +1,39 @@
-# Signal Monitor v5.2 - Updated 2026-04-25
+# Signal Monitor v5.2 - Updated 2026-12-08
 # Three emails daily (weekdays) + JSON state committed back to this repo.
 #
 #   9:45 AM ET  - Post-open snapshot (open mode)
 #   11:00 AM ET - Mid-day preview (preclose mode)
 #   4:05 PM ET  - Market close confirmation (close mode)
 #
+# The owner's Mac starts each run directly at those Eastern times, with the
+# mode given (launchd agent com.mjo156.market-signals-trigger), because GitHub
+# starts `schedule` events hours late. The schedule below is only a fallback,
+# 15 minutes after each direct start in winter (75 minutes in summer). A
+# scheduled run is skipped when a direct run already covered its slot or when
+# it starts more than four hours late: see schedule_gate.py.
+#
 # After each run, dashboard_state.json is committed back to this repo's
 # main branch so it's readable at:
 #   https://raw.githubusercontent.com/<owner>/<repo>/main/dashboard_state.json
 
 name: Signal Monitor
+run-name: Signal Monitor (${{ inputs.mode || 'scheduled' }})
 
-# Required for the workflow to push commits back to this repo
+# contents: write lets the workflow push commits back to this repo;
+# actions: read lets schedule_gate.py list the directly started runs.
 permissions:
   contents: write
+  actions: read
 
 on:
   schedule:
-    # 9:45 AM Eastern = 13:45 UTC (post-open snapshot, DST)
-    - cron: '45 13 * * 1-5'
-    # 11:00 AM Eastern = 15:00 UTC (mid-day preview, DST)
-    - cron: '00 15 * * 1-5'
-    # 4:05 PM Eastern = 20:05 UTC (market close confirmation, DST)
-    - cron: '05 20 * * 1-5'
+    # Fallbacks only (UTC). Each mode comes from its line, in the gate step below.
+    # open: 10:00 AM EST / 11:00 AM EDT
+    - cron: '0 15 * * 1-5'
+    # preclose: 11:15 AM EST / 12:15 PM EDT
+    - cron: '15 16 * * 1-5'
+    # close: 4:20 PM EST / 5:20 PM EDT
+    - cron: '20 21 * * 1-5'
   workflow_dispatch:
     inputs:
       mode:
@@ -53,31 +64,28 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Determine run mode
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          python .github/workflows/schedule_gate.py --workflow signal_monitor.yml \
+            --slot "0 15 * * 1-5=open" \
+            --slot "15 16 * * 1-5=preclose" \
+            --slot "20 21 * * 1-5=close"
+
       - name: Install dependencies
+        if: steps.mode.outputs.skip != 'true'
         run: |
           # pandas_market_calendars / duckdb / pyarrow are for the post-close
           # price-store update (price_store.py); the rest are the monitor's.
           pip install yfinance pandas numpy requests pandas_market_calendars duckdb pyarrow
 
-      - name: Determine run mode
-        id: mode
-        run: |
-          HOUR=$(date -u +%H)
-          MINUTE=$(date -u +%M)
-
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT
-          # 13:45 UTC = 9:45 AM ET (DST) -- post-open
-          elif [ "$HOUR" == "13" ] && [ "$MINUTE" -ge "30" ]; then
-            echo "mode=open" >> $GITHUB_OUTPUT
-          # 15:00 UTC = 11:00 AM ET (DST) -- mid-day preview
-          elif [ "$HOUR" == "15" ] && [ "$MINUTE" -lt "30" ]; then
-            echo "mode=preclose" >> $GITHUB_OUTPUT
-          else
-            echo "mode=close" >> $GITHUB_OUTPUT
-          fi
-
       - name: Run signal monitor
+        if: steps.mode.outputs.skip != 'true'
         env:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
@@ -103,7 +111,7 @@ jobs:
       # Commit the JSON state file back to this repo so it's readable
       # at a stable raw.githubusercontent.com URL.
       - name: Commit dashboard state
-        if: success()
+        if: success() && steps.mode.outputs.skip != 'true'
         env:
           RUN_MODE: ${{ steps.mode.outputs.mode }}
         run: |
