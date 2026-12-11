@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-10T21:06:46.760770",
+  "updated_at": "2026-12-11T21:06:34.972936",
   "gate_state": {
-    "SPY": "OUT",
+    "SPY": "IN",
     "QQQ": "OUT",
     "SMH": "OUT",
     "XLK": "OUT"
   },
   "current_multiplier": {
-    "SPY": 0.0,
+    "SPY": 1.0,
     "TQQQ": 0.0,
     "SOXL": 0.0,
     "TECL": 0.0
@@ -1110,6 +1110,21 @@
       "fwd_5d": 23.845,
       "fwd_10d": 12.08,
       "matured": true
+    },
+    {
+      "date": "2026-12-11",
+      "sleeve": "SPY",
+      "underlying": "SPY",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.3939,
+      "own_rsi10": 34.3,
+      "breadth": 0,
+      "entry_price": 705.3599853515625,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
     }
   ],
   "rolling": {
