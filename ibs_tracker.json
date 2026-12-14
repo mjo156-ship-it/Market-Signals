@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-11T21:06:34.972936",
+  "updated_at": "2026-12-14T21:06:45.553154",
   "gate_state": {
     "SPY": "IN",
-    "QQQ": "OUT",
-    "SMH": "OUT",
-    "XLK": "OUT"
+    "QQQ": "IN",
+    "SMH": "IN",
+    "XLK": "IN"
   },
   "current_multiplier": {
     "SPY": 1.0,
-    "TQQQ": 0.0,
-    "SOXL": 0.0,
-    "TECL": 0.0
+    "TQQQ": 1.0,
+    "SOXL": 1.0,
+    "TECL": 1.0
   },
   "breadth_today": 0,
   "baseline": {
@@ -1121,6 +1121,51 @@
       "own_rsi10": 34.3,
       "breadth": 0,
       "entry_price": 705.3599853515625,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
+    },
+    {
+      "date": "2026-12-14",
+      "sleeve": "TQQQ",
+      "underlying": "QQQ",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.231,
+      "own_rsi10": 39.7,
+      "breadth": 0,
+      "entry_price": 44.060001373291016,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
+    },
+    {
+      "date": "2026-12-14",
+      "sleeve": "SOXL",
+      "underlying": "SMH",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.2835,
+      "own_rsi10": 40.0,
+      "breadth": 0,
+      "entry_price": 30.65999984741211,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
+    },
+    {
+      "date": "2026-12-14",
+      "sleeve": "TECL",
+      "underlying": "XLK",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.2358,
+      "own_rsi10": 37.9,
+      "breadth": 0,
+      "entry_price": 76.36000061035156,
       "fwd_1d": null,
       "fwd_5d": null,
       "fwd_10d": null,
