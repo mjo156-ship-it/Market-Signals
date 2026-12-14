@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-14",
  "captured": 225,
  "auto_added": [
   {
@@ -210,7 +210,7 @@
    "id": "HXGBb284MQHa2SnGa8iu",
    "name": "A - HYGH v TMV + PFIX/SHY (61/11/.23)",
    "created_at": "2026-10-05",
-   "is_draft": false
+   "is_draft": true
   },
   {
    "id": "LBNCduRvVw7g3FNaw79r",
@@ -466,7 +466,7 @@
   },
   {
    "id": "Xsvnc3hc0NxKXmHEZUsw",
-   "name": "Dip Buy Vol Tier - no SMH branch",
+   "name": "MKTN w/ Dip Buy Vol Tier &  (42/7/.1)",
    "created_at": "2026-11-29",
    "is_draft": true
   },
@@ -504,6 +504,78 @@
    "id": "FlWHNIYmUzuc7APxP4Ik",
    "name": "Mad SKILLZ 16/9/-.37",
    "created_at": "2026-12-06",
+   "is_draft": true
+  },
+  {
+   "id": "pUzQjBbp6TWl3zbw3Hrr",
+   "name": "Copy of Safety Town v1.4 w/ Pop Bots v1.0",
+   "created_at": "2026-12-07",
+   "is_draft": true
+  },
+  {
+   "id": "AR3pOQ1RtQOsvqbD0mU4",
+   "name": "Copy of Sector Rotator (No Leverage)",
+   "created_at": "2026-12-07",
+   "is_draft": true
+  },
+  {
+   "id": "tNP3AOe85rzoZtdoftJm",
+   "name": "Copy of  \ud83d\ude82 V2 Gain Train DGAF | Deez | (A: 0.30, B: 0.01, R^2: 0, R: 0.02) BT - 1JAN2015",
+   "created_at": "2026-12-07",
+   "is_draft": true
+  },
+  {
+   "id": "C4KkLRcWzexRnS2U9Qz2",
+   "name": "Copy of Mad SKILLZ Cascade 53/17/.23",
+   "created_at": "2026-12-07",
+   "is_draft": true
+  },
+  {
+   "id": "s1C4RmRRBxrZdsXTS4TR",
+   "name": "ILS (Cat Bonds)",
+   "created_at": "2026-12-07",
+   "is_draft": true
+  },
+  {
+   "id": "uKfIMYCwvAqwVgsniUKD",
+   "name": "Vol Drag + SPHB/XLP (CPER layer removed) 47/14/.29",
+   "created_at": "2026-12-07",
+   "is_draft": false
+  },
+  {
+   "id": "Wjalu65bZouEOPal8KC3",
+   "name": "Mad SKILLZ Cascade (no EEV) 45/16/.58",
+   "created_at": "2026-12-07",
+   "is_draft": true
+  },
+  {
+   "id": "qE7H8L7dUAxqxB0N1JcM",
+   "name": "Copy of Rage",
+   "created_at": "2026-12-09",
+   "is_draft": true
+  },
+  {
+   "id": "uyTz03PpXIixQIzqZyTm",
+   "name": "MKTN 12/4/-.03",
+   "created_at": "2026-12-09",
+   "is_draft": true
+  },
+  {
+   "id": "j5EYYD6u99fGSjgYJozb",
+   "name": "Copy of Black Swanz & Cat Bonds (ILS) 8/4/.24",
+   "created_at": "2026-12-09",
+   "is_draft": true
+  },
+  {
+   "id": "CrQpcYxiY5gRAYwi5sdw",
+   "name": "Black Swanz & Cat Bonds (ILS) 8/4/.24",
+   "created_at": "2026-12-09",
+   "is_draft": true
+  },
+  {
+   "id": "MlAkN0sfSSNS8Dl5N66A",
+   "name": "Copy of 10d RSI SPY v CORP",
+   "created_at": "2026-12-11",
    "is_draft": true
   }
  ]
