@@ -2,9 +2,9 @@
   "meta": {
     "report": "Ocean Grove STR Opportunity Report",
     "version": "1.0",
-    "generated_utc": "2026-12-08T00:27:32.008243+00:00",
-    "week_of": "2026-12-07",
-    "asof": "2026-12-08",
+    "generated_utc": "2026-12-15T08:31:58.616850+00:00",
+    "week_of": "2026-12-14",
+    "asof": "2026-12-15",
     "market": "Ocean Grove, NJ (Neptune Township, Monmouth County)",
     "data_source": "rentcast",
     "data_source_note": "Listings resolved from a configured live/file source.",
@@ -100,20 +100,8 @@
         "reason": "vacant land"
       },
       {
-        "address": "144 Lawrence Ave, Ocean Grove, NJ 07756",
-        "list_price": 799900,
-        "property_type": "Land",
-        "reason": "vacant land"
-      },
-      {
-        "address": "146 Lawrence Ave, Ocean Grove, NJ 07756",
-        "list_price": 799900,
-        "property_type": "Land",
-        "reason": "vacant land"
-      },
-      {
-        "address": "142 Lawrence Ave, Unit 1, Ocean Grove, NJ 07756",
-        "list_price": 799900,
+        "address": "25 Seaview Ave, Ocean Grove, NJ 07756",
+        "list_price": 549000,
         "property_type": "Land",
         "reason": "vacant land"
       },
@@ -124,15 +112,27 @@
         "reason": "vacant land"
       },
       {
-        "address": "25 Seaview Ave, Ocean Grove, NJ 07756",
-        "list_price": 549000,
+        "address": "142 Lawrence Ave, Unit 1, Ocean Grove, NJ 07756",
+        "list_price": 799900,
+        "property_type": "Land",
+        "reason": "vacant land"
+      },
+      {
+        "address": "144 Lawrence Ave, Ocean Grove, NJ 07756",
+        "list_price": 799900,
+        "property_type": "Land",
+        "reason": "vacant land"
+      },
+      {
+        "address": "146 Lawrence Ave, Ocean Grove, NJ 07756",
+        "list_price": 799900,
         "property_type": "Land",
         "reason": "vacant land"
       }
     ],
-    "compared_to_week": "2026-11-30",
-    "new_listings": 1,
-    "price_drops": 1
+    "compared_to_week": "2026-12-07",
+    "new_listings": 0,
+    "price_drops": 0
   },
   "listings": [
     {
@@ -231,18 +231,18 @@
       "rating": "SUSTAINABLE_BREAKEVEN",
       "rating_label": "\u2705 Sustainable break-even",
       "changes": {
-        "compared_to_week": "2026-11-30",
-        "is_new": true,
-        "prior_price": null,
-        "price_change": null,
-        "price_change_pct": null,
+        "compared_to_week": "2026-12-07",
+        "is_new": false,
+        "prior_price": 999000,
+        "price_change": 0,
+        "price_change_pct": 0.0,
         "price_drop": false
       }
     },
     {
       "id": "107-Abbott-Ave,-Ocean-Grove,-NJ-07756",
       "address": "107 Abbott Ave, Ocean Grove, NJ 07756",
-      "property_type": "Single Family",
+      "property_type": "Multi-Family",
       "beds": 5,
       "baths": 3,
       "sqft": 1715,
@@ -335,7 +335,7 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 1079000,
         "price_change": 0,
@@ -439,12 +439,12 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
-        "prior_price": 699000,
-        "price_change": -50000,
-        "price_change_pct": -0.0715,
-        "price_drop": true
+        "prior_price": 649000,
+        "price_change": 0,
+        "price_change_pct": 0.0,
+        "price_drop": false
       }
     },
     {
@@ -543,7 +543,7 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 869000,
         "price_change": 0,
@@ -647,7 +647,7 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 1145000,
         "price_change": 0,
@@ -751,7 +751,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 600000,
         "price_change": 0,
@@ -855,7 +855,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 449000,
         "price_change": 0,
@@ -959,7 +959,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 769900,
         "price_change": 0,
@@ -1063,7 +1063,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 1175000,
         "price_change": 0,
@@ -1167,7 +1167,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 825000,
         "price_change": 0,
@@ -1271,7 +1271,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 1111111,
         "price_change": 0,
@@ -1375,7 +1375,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 1599000,
         "price_change": 0,
@@ -1479,7 +1479,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 2500000,
         "price_change": 0,
@@ -1583,7 +1583,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-11-30",
+        "compared_to_week": "2026-12-07",
         "is_new": false,
         "prior_price": 2750000,
         "price_change": 0,

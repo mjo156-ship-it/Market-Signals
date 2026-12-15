@@ -1,6 +1,6 @@
 # 🏖️ Ocean Grove STR Opportunity Report
 
-**Week of 2026-12-07**  ·  Ocean Grove, NJ (Neptune Township, Monmouth County)  ·  generated 2026-12-08 00:27 UTC
+**Week of 2026-12-14**  ·  Ocean Grove, NJ (Neptune Township, Monmouth County)  ·  generated 2026-12-15 08:31 UTC
 
 > 📈 **STR revenue: built-in seasonal model** — STR revenue from the built-in seasonal model. Optionally drop AirDNA MarketMinder figures into data/ocean_grove/airdna_market.json to calibrate to real market data.
 
@@ -11,25 +11,15 @@
 - **1** self-fund every year as **financed** at 25% down / 6.5% (strict sustained break-even)
 - **14** break even in the **purchase year** net of tax, with bonus depreciation on the cost-segregated share of the building
 - Median list price **$1,039,000** · median gross STR revenue **$87,693** · median NOI **$17,010** · median break-even down payment **73.1%**
-- **Week over week** (vs. 2026-11-30): 🆕 **1** new · 🔻 **1** price drop(s)
+- **Week over week** (vs. 2026-12-07): 🆕 **0** new · 🔻 **0** price drop(s)
 
 > **Read this first.** Bonus depreciation is applied only to the share of the building a cost-segregation study would carve out (see Assumptions), so the purchase-year tax benefit is modest. Revenue, expenses and property tax are model estimates, not listing data. The two columns that matter are **stabilized after-tax cash flow** (does it self-fund every year?) and the **break-even down payment** (how much equity it takes to get there). Lower list price / higher-yield units come closest.
 
-## 📆 Week-over-week changes — vs. week of 2026-11-30
+## 📆 Week-over-week changes — vs. week of 2026-12-07
 
-🆕 **1 new** · 🔻 **1 price drop(s)**
+🆕 **0 new** · 🔻 **0 price drop(s)**
 
-**🔻 Price drops**
-
-| Property | Type | Prior | Now | Change |
-|---|---|--:|--:|--:|
-| 120 Main Ave, Ocean Grove, NJ 07756 | Single Family | $699,000 | $649,000 | -$50,000 (-7.1%) |
-
-**🆕 New this week**
-
-| Property | Type | Bd | List |
-|---|---|--:|--:|
-| 81 Pilgrim Pathway, Ocean Grove, NJ 07756 | Single Family | 5 | $999,000 |
+_No new listings or price drops this week._
 
 ## 🚩 Break-even flags
 
@@ -43,9 +33,9 @@
 
 | # | Property | WoW | Bd/Ba | List | Gross STR | NOI | Cap | Pre-tax CF | Yr-1 after-tax | Stabilized after-tax | BE down | Rating |
 |--:|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|---|
-| 1 | 81 Pilgrim Pathway, Ocean Grove, NJ 07756 | 🆕 new | 5/3 | $999,000 | $130,796 | $52,141 | 5.2% | -$4,688 | $44,755 | $400 | 36.7% | ✅ Sustainable break-even |
+| 1 | 81 Pilgrim Pathway, Ocean Grove, NJ 07756 | — | 5/3 | $999,000 | $130,796 | $52,141 | 5.2% | -$4,688 | $44,755 | $400 | 36.7% | ✅ Sustainable break-even |
 | 2 | 107 Abbott Ave, Ocean Grove, NJ 07756 | — | 5/3 | $1,079,000 | $130,796 | $49,429 | 4.6% | -$11,951 | $44,000 | -$3,908 | 44.4% | 🟢 Break-even over hold (depreciation-funded) |
-| 3 | 120 Main Ave, Ocean Grove, NJ 07756 | 🔻 -$50,000 (-7.1%) | 3/2 | $649,000 | $74,316 | $24,471 | 3.8% | -$12,448 | $23,152 | -$5,664 | 54.2% | 🟢 Break-even over hold (depreciation-funded) |
+| 3 | 120 Main Ave, Ocean Grove, NJ 07756 | — | 3/2 | $649,000 | $74,316 | $24,471 | 3.8% | -$12,448 | $23,152 | -$5,664 | 54.2% | 🟢 Break-even over hold (depreciation-funded) |
 | 4 | 126 Franklin Ave, Ocean Grove, NJ 07756 | — | 4/2 | $869,000 | $101,070 | $35,740 | 4.1% | -$13,694 | $32,873 | -$5,710 | 50.1% | 🟢 Break-even over hold (depreciation-funded) |
 | 5 | 106 Broadway, Ocean Grove, NJ 07756 | — | 5/2 | $1,145,000 | $130,796 | $47,191 | 4.1% | -$17,944 | $43,377 | -$7,461 | 50.0% | 🟢 Break-even over hold (depreciation-funded) |
 | 6 | 130 Heck Ave, Ocean Grove, NJ 07756 | — | 2/2 | $600,000 | $56,480 | $13,647 | 2.3% | -$20,485 | $15,749 | -$10,891 | 72.4% | 🔴 Cash-flow negative |
@@ -77,7 +67,7 @@ Single Family · 5 bd / 3 ba · 2,094 sqft · list **$999,000**
 
 ### 107 Abbott Ave, Ocean Grove, NJ 07756 — 🟢 Break-even over hold (depreciation-funded)
 
-Single Family · 5 bd / 3 ba · 1,715 sqft · list **$1,079,000**  
+Multi-Family · 5 bd / 3 ba · 1,715 sqft · list **$1,079,000**  
 [listing](https://www.rentcast.io/property/107-Abbott-Ave,-Ocean-Grove,-NJ-07756)
 
 - **Gross STR revenue:** $130,796/yr (peak $8,800/wk · basis: seasonal model)
