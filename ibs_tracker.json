@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:06:45.553154",
+  "updated_at": "2026-12-15T21:06:55.767393",
   "gate_state": {
     "SPY": "IN",
     "QQQ": "IN",
@@ -12,7 +12,7 @@
     "SOXL": 1.0,
     "TECL": 1.0
   },
-  "breadth_today": 0,
+  "breadth_today": 1,
   "baseline": {
     "gate_entry_SPY": {
       "n": 478,
