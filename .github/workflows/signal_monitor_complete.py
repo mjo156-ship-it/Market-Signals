@@ -559,7 +559,68 @@ def check_signals(data):
     except Exception as e:
         print(f"[MT] Group 15 skipped (non-fatal): {e}")
 
+    # =========================================================================
+    # SIGNAL GROUP 16: BEWARE of 2008 (QQQ and XLP both below their 200-day)
+    # =========================================================================
+    try:
+        bw = beware_2008(data)
+        if bw:
+            status['beware_2008'] = bw
+            if bw['fired']:
+                alerts.append(('⚠️ BEWARE of 2008', beware_2008_message(bw, provisional=IS_PRECLOSE_LIKE), 'warning'))
+    except Exception as e:
+        print(f"[BEWARE] Group 16 skipped (non-fatal): {e}")
+
     return alerts, status
+
+# =============================================================================
+# SIGNAL GROUP 16: BEWARE of 2008  (helper)
+# =============================================================================
+# Owner request 2026-12-16. D- QLD's last branch rotates into the top 2 of XLP, XLE,
+# XLU, XLV, GLD, VTV, SPY, EFA. In an ordinary decline the defensive funds hold up; in
+# 2008 staples broke down too and every member fell together. The alert fires when QQQ
+# and XLP both close below their 200-day simple moving averages. It is a warning for a
+# manual decision (move that rotation to cash); nothing trades on it, and it stays
+# category 'warning' so it never turns the subject line into a buy or exit signal.
+# The history figures are an estimate of the rotation alone from fund prices and rest
+# on two events (2008, 2020); they are not validated.
+BEWARE_2008_HISTORY = ("On such days the rotation lost 38% in 2008-09 and 19% in 2020, and gave up 11% in 2011-19 and 5% in 2021-22 (estimate from fund prices, 296 days 2005-2026; rests on 2008 and 2020; not validated).")
+
+
+def beware_2008(data, window=200):
+    """{'fired', 'days', 'qqq': {...}, 'xlp': {...}} from daily closes, or None without
+    200 closes of both. 'days' counts consecutive sessions the condition has held."""
+    out, below = {}, None
+    for key, t in (('qqq', 'QQQ'), ('xlp', 'XLP')):
+        df = data.get(t)
+        if df is None or 'Close' not in df or len(df) < window:
+            return None
+        close = df['Close'].dropna()
+        sma = close.rolling(window).mean()
+        price, avg = safe_float(close.iloc[-1]), safe_float(sma.iloc[-1])
+        if not avg or avg != avg or price != price:
+            return None
+        out[key] = {'price': round(price, 2), 'sma200': round(avg, 2), 'pct': round((price / avg - 1) * 100, 1)}
+        b = (close < sma) & sma.notna()
+        below = b if below is None else (below & b.reindex(below.index).fillna(False))
+    days = 0
+    for v in reversed(below.tolist()):
+        if not v:
+            break
+        days += 1
+    out['fired'] = bool(out['qqq']['price'] < out['qqq']['sma200'] and out['xlp']['price'] < out['xlp']['sma200'])
+    out['days'] = days if out['fired'] else 0
+    return out
+
+
+def beware_2008_message(bw, provisional=False):
+    q, x = bw['qqq'], bw['xlp']
+    day = f", day {bw['days']}" if bw.get('days') else ''
+    prov = ' Provisional: prices are intraday, final at the close.' if provisional else ''
+    return (f"QQQ {q['price']:.2f} is {abs(q['pct']):.1f}% below its 200-day ({q['sma200']:.2f}) and "
+            f"XLP {x['price']:.2f} is {abs(x['pct']):.1f}% below its 200-day ({x['sma200']:.2f}){day} "
+            f"→ D- QLD: consider moving the final top-2 rotation to cash (BIL). {BEWARE_2008_HISTORY}{prov}")
+
 
 # =============================================================================
 # SIGNAL GROUP 14: IBS DIP GATE + CONVICTION  (helper)
@@ -1715,6 +1776,11 @@ def write_state_json(alerts, status, mode, hormuz_data=None,
             state['merged_triggers'] = _mt_clean(mt)
         except Exception:
             pass
+
+    # Group 16 "BEWARE of 2008": QQQ and XLP against their 200-day averages.
+    bw = status.get('beware_2008') if isinstance(status, dict) else None
+    if isinstance(bw, dict):
+        state['beware_2008'] = bw
 
     # Retirement projection snapshot (v5.17 CHF dashboard writes retirement_state.json;
     # the monitor merges it here if it's available in this environment, and omits the
