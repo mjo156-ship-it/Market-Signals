@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-16T21:07:04.895052",
+  "updated_at": "2026-12-17T21:06:46.366738",
   "gate_state": {
     "SPY": "IN",
     "QQQ": "IN",
     "SMH": "IN",
-    "XLK": "IN"
+    "XLK": "OUT"
   },
   "current_multiplier": {
     "SPY": 1.0,
     "TQQQ": 1.0,
     "SOXL": 1.0,
-    "TECL": 1.0
+    "TECL": 0.0
   },
   "breadth_today": 0,
   "baseline": {
