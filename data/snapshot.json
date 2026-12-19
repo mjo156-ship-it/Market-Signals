@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_utc": "2026-12-18T23:20:36.430215+00:00",
-    "generated_et": "2026-12-18 18:20:36 ET",
+    "generated_utc": "2026-12-19T00:03:40.873010+00:00",
+    "generated_et": "2026-12-18 19:03:40 ET",
     "ticker_count": 59,
     "version": "1.2"
   },
@@ -232,7 +232,7 @@
       },
       "weather": {
         "current_temp": 39.5,
-        "temp_change_7d": 15.6,
+        "temp_change_7d": 16.3,
         "severe_cold": false,
         "is_winter": true
       },
@@ -1040,23 +1040,23 @@
       "ret_20d": 2.95
     },
     "BTC-USD": {
-      "price": 45658.85,
-      "change_pct": 1.98,
-      "rsi10": 35.7,
-      "ema9": 46108.13,
-      "ema20": 49511.13,
-      "ema50": 58297.46,
-      "ema200": 69658.62,
-      "sma50": 60819.5,
-      "sma200": 68996.07,
+      "price": 45771.03,
+      "change_pct": 2.23,
+      "rsi10": 36.2,
+      "ema9": 46130.57,
+      "ema20": 49521.82,
+      "ema50": 58301.85,
+      "ema200": 69658.01,
+      "sma50": 60821.74,
+      "sma200": 68996.63,
       "ema_cross": "BEAR",
       "above_sma200": false,
-      "vs_sma200": -33.8,
-      "vs_sma50": -24.9,
-      "ret_1d": 1.98,
-      "ret_5d": -4.05,
-      "ret_10d": -3.46,
-      "ret_20d": -23.03
+      "vs_sma200": -33.7,
+      "vs_sma50": -24.7,
+      "ret_1d": 2.23,
+      "ret_5d": -3.81,
+      "ret_10d": -3.23,
+      "ret_20d": -22.84
     },
     "AMD": {
       "price": 512.84,
