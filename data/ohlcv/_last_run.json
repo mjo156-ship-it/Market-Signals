@@ -1,7 +1,8 @@
 {
-  "timestamp": "2026-12-19T00:14:43.650631+00:00",
+  "timestamp": "2026-12-19T01:34:22.397502+00:00",
   "mode": "append",
-  "succeeded": [
+  "succeeded": [],
+  "skipped": [
     "AMD",
     "AMZN",
     "AVGO",
@@ -94,13 +95,12 @@
     "XLY",
     "YINN"
   ],
-  "skipped": [],
   "failed": [],
   "warnings": [],
   "counts": {
     "total": 91,
-    "ok": 91,
-    "skipped": 0,
+    "ok": 0,
+    "skipped": 91,
     "failed": 0
   }
 }
