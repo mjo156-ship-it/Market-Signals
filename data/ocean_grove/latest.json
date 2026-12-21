@@ -2,23 +2,23 @@
   "meta": {
     "report": "Ocean Grove STR Opportunity Report",
     "version": "1.0",
-    "generated_utc": "2026-12-15T08:31:58.616850+00:00",
-    "week_of": "2026-12-14",
-    "asof": "2026-12-15",
+    "generated_utc": "2026-12-21T20:11:44.216236+00:00",
+    "week_of": "2026-12-21",
+    "asof": "2026-12-21",
     "market": "Ocean Grove, NJ (Neptune Township, Monmouth County)",
     "data_source": "rentcast",
     "data_source_note": "Listings resolved from a configured live/file source.",
     "revenue_source": {
       "primary": "seasonal-model",
       "by_basis": {
-        "seasonal-model": 14
+        "seasonal-model": 12
       },
       "provider": null,
       "market_ref": null,
       "as_of": null,
       "note": "STR revenue from the built-in seasonal model. Optionally drop AirDNA MarketMinder figures into data/ocean_grove/airdna_market.json to calibrate to real market data."
     },
-    "listing_count": 14
+    "listing_count": 12
   },
   "assumptions": {
     "basis_split": {
@@ -83,31 +83,19 @@
     "breakeven_definition": "Three tests are reported. purchase_year = year-1 after-tax operating cash flow (financed) >= $0, i.e. break-even net of tax WITH bonus depreciation on the cost-segregated share of the building. sustained = stabilized (yr 2+, straight-line depreciation only) after-tax cash flow (financed) >= $0 (the strict self-funding test). operating_allcash = stabilized after-tax cash flow >= $0 unlevered. break_even_down_pct = equity fraction needed to self-fund annually; horizon_years = years the one-time yr-1 tax windfall keeps the cumulative position non-negative."
   },
   "summary": {
-    "listing_count": 14,
-    "breakeven_purchase_year": 14,
+    "listing_count": 12,
+    "breakeven_purchase_year": 12,
     "breakeven_sustained": 1,
-    "breakeven_operating_allcash": 14,
-    "median_list_price": 1039000.0,
-    "median_gross_str_revenue": 87693.0,
-    "median_noi": 17010.0,
-    "median_breakeven_down_pct": 0.731,
+    "breakeven_operating_allcash": 12,
+    "median_list_price": 1095055.5,
+    "median_gross_str_revenue": 101070.0,
+    "median_noi": 14589.0,
+    "median_breakeven_down_pct": 0.8084,
     "cannot_break_even_at_any_down": 3,
     "excluded": [
       {
         "address": "24 Lake Ave, Ocean Grove, NJ 07756",
         "list_price": 1295000,
-        "property_type": "Land",
-        "reason": "vacant land"
-      },
-      {
-        "address": "25 Seaview Ave, Ocean Grove, NJ 07756",
-        "list_price": 549000,
-        "property_type": "Land",
-        "reason": "vacant land"
-      },
-      {
-        "address": "22 Lake Ave, Ocean Grove, NJ 07756",
-        "list_price": 799000,
         "property_type": "Land",
         "reason": "vacant land"
       },
@@ -128,9 +116,21 @@
         "list_price": 799900,
         "property_type": "Land",
         "reason": "vacant land"
+      },
+      {
+        "address": "25 Seaview Ave, Ocean Grove, NJ 07756",
+        "list_price": 549000,
+        "property_type": "Land",
+        "reason": "vacant land"
+      },
+      {
+        "address": "22 Lake Ave, Ocean Grove, NJ 07756",
+        "list_price": 799000,
+        "property_type": "Land",
+        "reason": "vacant land"
       }
     ],
-    "compared_to_week": "2026-12-07",
+    "compared_to_week": "2026-12-14",
     "new_listings": 0,
     "price_drops": 0
   },
@@ -138,7 +138,7 @@
     {
       "id": "81-Pilgrim-Pathway,-Ocean-Grove,-NJ-07756",
       "address": "81 Pilgrim Pathway, Ocean Grove, NJ 07756",
-      "property_type": "Single Family",
+      "property_type": "Multi-Family",
       "beds": 5,
       "baths": 3,
       "sqft": 2094,
@@ -231,7 +231,7 @@
       "rating": "SUSTAINABLE_BREAKEVEN",
       "rating_label": "\u2705 Sustainable break-even",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 999000,
         "price_change": 0,
@@ -242,7 +242,7 @@
     {
       "id": "107-Abbott-Ave,-Ocean-Grove,-NJ-07756",
       "address": "107 Abbott Ave, Ocean Grove, NJ 07756",
-      "property_type": "Multi-Family",
+      "property_type": "Single Family",
       "beds": 5,
       "baths": 3,
       "sqft": 1715,
@@ -335,113 +335,9 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 1079000,
-        "price_change": 0,
-        "price_change_pct": 0.0,
-        "price_drop": false
-      }
-    },
-    {
-      "id": "120-Main-Ave,-Ocean-Grove,-NJ-07756",
-      "address": "120 Main Ave, Ocean Grove, NJ 07756",
-      "property_type": "Single Family",
-      "beds": 3,
-      "baths": 2,
-      "sqft": 1272,
-      "list_price": 649000,
-      "url": "https://www.rentcast.io/property/120-Main-Ave,-Ocean-Grove,-NJ-07756",
-      "str_revenue": {
-        "gross_annual": 74316,
-        "peak_weekly": 5000,
-        "basis": "seasonal-model",
-        "by_season": {
-          "peak": {
-            "weeks": 11,
-            "weekly_rate": 5000,
-            "occupancy": 0.9,
-            "revenue": 49500
-          },
-          "shoulder": {
-            "weeks": 8,
-            "weekly_rate": 2750,
-            "occupancy": 0.6,
-            "revenue": 13200
-          },
-          "off": {
-            "weeks": 33,
-            "weekly_rate": 1600,
-            "occupancy": 0.22,
-            "revenue": 11616
-          }
-        }
-      },
-      "operating_expenses": {
-        "management": 11147,
-        "platform_fees": 2229,
-        "cleaning_net": 2973,
-        "supplies": 2229,
-        "capex_reserve": 3716,
-        "property_tax": 11617,
-        "insurance": 3894,
-        "maintenance": 6490,
-        "utilities": 4800,
-        "condo_fee": 0,
-        "ground_lease": 0,
-        "str_license": 750,
-        "total": 49845
-      },
-      "noi": 24471,
-      "financing": {
-        "loan_amount": 486750,
-        "annual_debt_service": 36919,
-        "year1_interest": 31479,
-        "cash_invested": 181720,
-        "down_payment_pct": 0.25,
-        "rate": 0.065
-      },
-      "depreciation": {
-        "building_basis": 389400,
-        "land_basis": 259600,
-        "bonus_depreciation_year1": 77880,
-        "straight_line_depreciation_per_year": 11328,
-        "depreciation_year1": 89208
-      },
-      "operating_income": {
-        "financed": {
-          "pretax_cash_flow": -12448,
-          "year1_tax_benefit": 35600,
-          "aftertax_cash_flow_year1": 23152,
-          "aftertax_cash_flow_stabilized": -5664
-        },
-        "all_cash": {
-          "pretax_cash_flow": 24471,
-          "year1_tax_benefit": 23953,
-          "aftertax_cash_flow_year1": 48424,
-          "aftertax_cash_flow_stabilized": 19608
-        }
-      },
-      "yields": {
-        "cap_rate": 0.0377,
-        "gross_yield": 0.1145,
-        "cash_on_cash": -0.0685
-      },
-      "breakeven": {
-        "down_payment_pct": 0.5425,
-        "horizon_years": 5
-      },
-      "flags": {
-        "breaks_even_purchase_year": true,
-        "breaks_even_sustained": false,
-        "breaks_even_operating_allcash": true
-      },
-      "rating": "DEPR_FUNDED_BREAKEVEN",
-      "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
-      "changes": {
-        "compared_to_week": "2026-12-07",
-        "is_new": false,
-        "prior_price": 649000,
         "price_change": 0,
         "price_change_pct": 0.0,
         "price_drop": false
@@ -543,7 +439,7 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 869000,
         "price_change": 0,
@@ -647,113 +543,9 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 1145000,
-        "price_change": 0,
-        "price_change_pct": 0.0,
-        "price_drop": false
-      }
-    },
-    {
-      "id": "130-Heck-Ave,-Ocean-Grove,-NJ-07756",
-      "address": "130 Heck Ave, Ocean Grove, NJ 07756",
-      "property_type": "Multi-Family",
-      "beds": 2,
-      "baths": 2,
-      "sqft": 1072,
-      "list_price": 600000,
-      "url": "https://www.rentcast.io/property/130-Heck-Ave,-Ocean-Grove,-NJ-07756",
-      "str_revenue": {
-        "gross_annual": 56480,
-        "peak_weekly": 3800,
-        "basis": "seasonal-model",
-        "by_season": {
-          "peak": {
-            "weeks": 11,
-            "weekly_rate": 3800,
-            "occupancy": 0.9,
-            "revenue": 37620
-          },
-          "shoulder": {
-            "weeks": 8,
-            "weekly_rate": 2090,
-            "occupancy": 0.6,
-            "revenue": 10032
-          },
-          "off": {
-            "weeks": 33,
-            "weekly_rate": 1216,
-            "occupancy": 0.22,
-            "revenue": 8828
-          }
-        }
-      },
-      "operating_expenses": {
-        "management": 8472,
-        "platform_fees": 1694,
-        "cleaning_net": 2259,
-        "supplies": 1694,
-        "capex_reserve": 2824,
-        "property_tax": 10740,
-        "insurance": 3600,
-        "maintenance": 6000,
-        "utilities": 4800,
-        "condo_fee": 0,
-        "ground_lease": 0,
-        "str_license": 750,
-        "total": 42833
-      },
-      "noi": 13647,
-      "financing": {
-        "loan_amount": 450000,
-        "annual_debt_service": 34132,
-        "year1_interest": 29102,
-        "cash_invested": 168000,
-        "down_payment_pct": 0.25,
-        "rate": 0.065
-      },
-      "depreciation": {
-        "building_basis": 360000,
-        "land_basis": 240000,
-        "bonus_depreciation_year1": 72000,
-        "straight_line_depreciation_per_year": 10473,
-        "depreciation_year1": 82473
-      },
-      "operating_income": {
-        "financed": {
-          "pretax_cash_flow": -20485,
-          "year1_tax_benefit": 36233,
-          "aftertax_cash_flow_year1": 15749,
-          "aftertax_cash_flow_stabilized": -10891
-        },
-        "all_cash": {
-          "pretax_cash_flow": 13647,
-          "year1_tax_benefit": 25466,
-          "aftertax_cash_flow_year1": 39113,
-          "aftertax_cash_flow_stabilized": 12473
-        }
-      },
-      "yields": {
-        "cap_rate": 0.0227,
-        "gross_yield": 0.0941,
-        "cash_on_cash": -0.1219
-      },
-      "breakeven": {
-        "down_payment_pct": 0.724,
-        "horizon_years": 2
-      },
-      "flags": {
-        "breaks_even_purchase_year": true,
-        "breaks_even_sustained": false,
-        "breaks_even_operating_allcash": true
-      },
-      "rating": "CASHFLOW_NEGATIVE",
-      "rating_label": "\ud83d\udd34 Cash-flow negative",
-      "changes": {
-        "compared_to_week": "2026-12-07",
-        "is_new": false,
-        "prior_price": 600000,
         "price_change": 0,
         "price_change_pct": 0.0,
         "price_drop": false
@@ -855,7 +647,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 449000,
         "price_change": 0,
@@ -959,7 +751,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 769900,
         "price_change": 0,
@@ -1063,7 +855,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 1175000,
         "price_change": 0,
@@ -1167,7 +959,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 825000,
         "price_change": 0,
@@ -1271,7 +1063,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 1111111,
         "price_change": 0,
@@ -1375,7 +1167,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 1599000,
         "price_change": 0,
@@ -1479,7 +1271,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 2500000,
         "price_change": 0,
@@ -1583,7 +1375,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-07",
+        "compared_to_week": "2026-12-14",
         "is_new": false,
         "prior_price": 2750000,
         "price_change": 0,
