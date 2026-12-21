@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T08:19:01.080059",
+  "timestamp": "2026-12-21T21:06:49.190210",
   "ok": [
     "AMD",
     "AMZN",
@@ -95,20 +95,12 @@
   ],
   "failed": [],
   "skipped": [],
-  "actions_detected": [
-    "HYG",
-    "LQD",
-    "SHV",
-    "SHY",
-    "SPY",
-    "TAIL",
-    "TLT"
-  ],
-  "quarantined": 1,
-  "rows_written": 39778,
+  "actions_detected": [],
+  "quarantined": 0,
+  "rows_written": 457,
   "coverage": {
     "tickers": 91,
-    "latest_date": "2026-12-19",
-    "total_rows": 408826
+    "latest_date": "2026-12-21",
+    "total_rows": 408918
   }
 }
