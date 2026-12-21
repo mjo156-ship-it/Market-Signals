@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-14",
+ "as_of": "2026-12-21",
  "captured": 225,
  "auto_added": [
   {
@@ -576,6 +576,30 @@
    "id": "MlAkN0sfSSNS8Dl5N66A",
    "name": "Copy of 10d RSI SPY v CORP",
    "created_at": "2026-12-11",
+   "is_draft": true
+  },
+  {
+   "id": "rEmHoP2lbVWqi3Pf87id",
+   "name": "Copy of Structures (Frameworks and Hedges)",
+   "created_at": "2026-12-15",
+   "is_draft": true
+  },
+  {
+   "id": "eYZgZPCXBbvmBHqRFome",
+   "name": "Vol-Regime + Dip (QQQ) 31/21/.7",
+   "created_at": "2026-12-16",
+   "is_draft": true
+  },
+  {
+   "id": "1dI3IhEQeoixjN52ltd7",
+   "name": "D- QLD/QQQ + QQQ&XLP 200d cash gate",
+   "created_at": "2026-12-17",
+   "is_draft": true
+  },
+  {
+   "id": "Pjtk7kc8qrE4TeIhz5Im",
+   "name": "SPMO, Value or Defensive (16/16/.7)",
+   "created_at": "2026-12-18",
    "is_draft": true
   }
  ]
