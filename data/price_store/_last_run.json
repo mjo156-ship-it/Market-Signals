@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T09:08:02.405617",
+  "timestamp": "2026-12-24T21:06:57.446924",
   "ok": [
     "AMD",
     "AMZN",
@@ -95,20 +95,12 @@
   ],
   "failed": [],
   "skipped": [],
-  "actions_detected": [
-    "BIL",
-    "CTA",
-    "PSQ",
-    "QLD",
-    "TQQQ",
-    "UPRO",
-    "VTV"
-  ],
+  "actions_detected": [],
   "quarantined": 0,
-  "rows_written": 31196,
+  "rows_written": 457,
   "coverage": {
     "tickers": 91,
     "latest_date": "2026-12-24",
-    "total_rows": 409101
+    "total_rows": 409191
   }
 }
