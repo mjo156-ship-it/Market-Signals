@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_utc": "2026-12-24T21:13:18.697062+00:00",
-    "generated_et": "2026-12-24 16:13:18 ET",
+    "generated_utc": "2026-12-24T21:51:12.309176+00:00",
+    "generated_et": "2026-12-24 16:51:12 ET",
     "ticker_count": 59,
     "version": "1.2"
   },
@@ -214,7 +214,7 @@
         "gain_7d": -9.9,
         "signal": "ACTIVE",
         "reasoning": [
-          "Winter + RSI 45.4 < 50 + 7d temp drop -24.0\u00b0F \u2192 BUY BOIL"
+          "Winter + RSI 45.4 < 50 + 7d temp drop -25.2\u00b0F \u2192 BUY BOIL"
         ]
       },
       "kold": {
@@ -233,8 +233,8 @@
         "supply_shock": false
       },
       "weather": {
-        "current_temp": 59.5,
-        "temp_change_7d": -24.0,
+        "current_temp": 60.7,
+        "temp_change_7d": -25.2,
         "severe_cold": false,
         "is_winter": true
       },
@@ -1042,23 +1042,23 @@
       "ret_20d": -5.28
     },
     "BTC-USD": {
-      "price": 48517.24,
-      "change_pct": 3.23,
-      "rsi10": 51.2,
-      "ema9": 46945.68,
-      "ema20": 48423.45,
-      "ema50": 55894.58,
-      "ema200": 68338.67,
-      "sma50": 57112.94,
-      "sma200": 68508.23,
+      "price": 48430.27,
+      "change_pct": 3.05,
+      "rsi10": 50.9,
+      "ema9": 46928.29,
+      "ema20": 48415.17,
+      "ema50": 55891.17,
+      "ema200": 68337.8,
+      "sma50": 57111.2,
+      "sma200": 68507.8,
       "ema_cross": "BEAR",
       "above_sma200": false,
-      "vs_sma200": -29.2,
-      "vs_sma50": -15.1,
-      "ret_1d": 3.23,
-      "ret_5d": 3.13,
-      "ret_10d": 6.17,
-      "ret_20d": 6.96
+      "vs_sma200": -29.3,
+      "vs_sma50": -15.2,
+      "ret_1d": 3.05,
+      "ret_5d": 2.94,
+      "ret_10d": 5.98,
+      "ret_20d": 6.77
     },
     "AMD": {
       "price": 481.1,
