@@ -1,7 +1,7 @@
 {
-  "generated_at_local": "2026-12-24T21:06:56.116495",
-  "generated_at_utc": "2026-12-24T21:06:56.116504Z",
-  "mode": "close",
+  "generated_at_local": "2026-12-25T14:46:50.396152",
+  "generated_at_utc": "2026-12-25T14:46:50.396163Z",
+  "mode": "open",
   "summary": {
     "total_alerts": 6,
     "buy_count": 1,
@@ -36,7 +36,7 @@
     },
     {
       "title": "\ud83d\udd35 MERGED TRIGGERS: L5_DEFAULT",
-      "message": "Resolved branch: L5_DEFAULT -> target KMLM + CTA (50/50)\n   (Composer executes this symphony automatically at 3:45 PM ET \u2014\n    this alert is state observation only, not a trade instruction.)\n\nBranch state (top-down, first match wins):\n   -      L1  LABU RSI=48.2 (needs <25)\n   -      L2A SPY 740.23/SMA200 732.85 | UPRO 126.82/SMA200 134.40 | UPRO SMA25 117.78\n   -      L2B QQQ 680.84/SMA200 686.63 | TQQQ 54.49/SMA200 65.23 | TQQQ SMA20 49.57\n   -      L2C GDXJ RSI=50.5 (needs <21)\n   -      L3  CPER 32.75/EMA9 32.56 | SPY 740.23/EMA9 725.03 | COPX 61.24/EMA9 60.89\n   -      L4  SPHB RSI=58.5 (needs >77) / XLP RSI=52.1 (needs <40)  [vestigial leg]\n          L5  default rotation by RSI(14): KMLM 33.3, CTA 35.6, DBMF 50.9, MNA 53.9 -> bottom-2\n\n\u26a0\ufe0f Near threshold (may flip before the 3:45 PM Composer rebalance):\n   \u2022 L2B: QQQ price -0.84% vs SMA200 (needs >)",
+      "message": "Resolved branch: L5_DEFAULT -> target KMLM + CTA (50/50)\n   (Composer executes this symphony automatically at 3:45 PM ET \u2014\n    this alert is state observation only, not a trade instruction.)\n\nBranch state (top-down, first match wins):\n   -      L1  LABU RSI=48.2 (needs <25)\n   -      L2A SPY 740.23/SMA200 732.85 | UPRO 126.82/SMA200 134.40 | UPRO SMA25 117.78\n   -      L2B QQQ 680.84/SMA200 686.63 | TQQQ 54.49/SMA200 65.23 | TQQQ SMA20 49.57\n   -      L2C GDXJ RSI=50.5 (needs <21)\n   -      L3  CPER 32.75/EMA9 32.56 | SPY 740.23/EMA9 725.03 | COPX 61.24/EMA9 60.89\n   -      L4  SPHB RSI=58.5 (needs >77) / XLP RSI=52.1 (needs <40)  [vestigial leg]\n          L5  default rotation by RSI(14): KMLM 33.3, CTA 35.6, DBMF 50.9, MNA 53.8 -> bottom-2\n\n\u26a0\ufe0f Near threshold (may flip before the 3:45 PM Composer rebalance):\n   \u2022 L2B: QQQ price -0.84% vs SMA200 (needs >)",
       "category": "watch"
     }
   ],
@@ -240,13 +240,13 @@
       "pct_above_sma200": 7.9
     },
     "BTC-USD": {
-      "price": 48447.45,
-      "rsi10": 51.0,
-      "rsi50": 38.9,
-      "sma200": 68507.88,
-      "sma50": 57111.54,
-      "ema21": 48645.46,
-      "pct_above_sma200": -29.28
+      "price": 49476.13,
+      "rsi10": 54.4,
+      "rsi50": 39.8,
+      "sma200": 68443.51,
+      "sma50": 56597.02,
+      "ema21": 48782.14,
+      "pct_above_sma200": -27.71
     },
     "AMD": {
       "price": 481.1,
@@ -448,12 +448,12 @@
     },
     "MNA": {
       "price": 36.81,
-      "rsi10": 56.2,
-      "rsi50": 51.4,
+      "rsi10": 56.0,
+      "rsi50": 51.3,
       "sma200": 36.58,
       "sma50": 36.78,
       "ema21": 36.73,
-      "pct_above_sma200": 0.63
+      "pct_above_sma200": 0.62
     },
     "USD": {
       "price": 44.52,
@@ -534,8 +534,8 @@
     },
     "breadth": 0,
     "ibs_sma3": {
-      "SPY": 0.9382,
-      "QQQ": 0.7558,
+      "SPY": 0.9383,
+      "QQQ": 0.7554,
       "SMH": 0.6918,
       "XLK": 0.7727
     },
@@ -551,7 +551,7 @@
       "gate_entry_TQQQ": "FALTERING",
       "gate_entry_SOXL": "FALTERING"
     },
-    "as_of": "2026-12-24"
+    "as_of": "2026-12-25"
   },
   "merged_triggers": {
     "selected_branch": "L5_DEFAULT",
@@ -626,7 +626,7 @@
       },
       {
         "ticker": "MNA",
-        "rsi14": 53.94
+        "rsi14": 53.7624
       }
     ],
     "near_threshold": [
