@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T01:18:35.484871+00:00",
+  "timestamp": "2026-12-25T01:13:21.109792+00:00",
   "mode": "append",
   "succeeded": [
     "AMD",
@@ -99,15 +99,9 @@
   "warnings": [
     {
       "ticker": "BTC-USD",
-      "yf_close": 47130.3086,
-      "snapshot_price": 46830.95,
-      "pct_diff": 0.639
-    },
-    {
-      "ticker": "HIBL",
-      "yf_close": 58.54,
-      "snapshot_price": 58.84,
-      "pct_diff": 0.51
+      "yf_close": 49454.1094,
+      "snapshot_price": 49115.48,
+      "pct_diff": 0.689
     }
   ],
   "counts": {
