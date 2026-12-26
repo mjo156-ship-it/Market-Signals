@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T01:13:21.109792+00:00",
+  "timestamp": "2026-12-26T01:02:32.741470+00:00",
   "mode": "append",
   "succeeded": [
     "AMD",
@@ -96,14 +96,7 @@
   ],
   "skipped": [],
   "failed": [],
-  "warnings": [
-    {
-      "ticker": "BTC-USD",
-      "yf_close": 49454.1094,
-      "snapshot_price": 49115.48,
-      "pct_diff": 0.689
-    }
-  ],
+  "warnings": [],
   "counts": {
     "total": 91,
     "ok": 91,
