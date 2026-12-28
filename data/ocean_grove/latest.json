@@ -2,9 +2,9 @@
   "meta": {
     "report": "Ocean Grove STR Opportunity Report",
     "version": "1.0",
-    "generated_utc": "2026-12-21T20:11:44.216236+00:00",
-    "week_of": "2026-12-21",
-    "asof": "2026-12-21",
+    "generated_utc": "2026-12-28T21:27:39.337598+00:00",
+    "week_of": "2026-12-28",
+    "asof": "2026-12-28",
     "market": "Ocean Grove, NJ (Neptune Township, Monmouth County)",
     "data_source": "rentcast",
     "data_source_note": "Listings resolved from a configured live/file source.",
@@ -89,7 +89,7 @@
     "breakeven_operating_allcash": 12,
     "median_list_price": 1095055.5,
     "median_gross_str_revenue": 101070.0,
-    "median_noi": 14589.0,
+    "median_noi": 14926.0,
     "median_breakeven_down_pct": 0.8084,
     "cannot_break_even_at_any_down": 3,
     "excluded": [
@@ -100,19 +100,13 @@
         "reason": "vacant land"
       },
       {
-        "address": "142 Lawrence Ave, Unit 1, Ocean Grove, NJ 07756",
+        "address": "146 Lawrence Ave, Ocean Grove, NJ 07756",
         "list_price": 799900,
         "property_type": "Land",
         "reason": "vacant land"
       },
       {
         "address": "144 Lawrence Ave, Ocean Grove, NJ 07756",
-        "list_price": 799900,
-        "property_type": "Land",
-        "reason": "vacant land"
-      },
-      {
-        "address": "146 Lawrence Ave, Ocean Grove, NJ 07756",
         "list_price": 799900,
         "property_type": "Land",
         "reason": "vacant land"
@@ -128,17 +122,23 @@
         "list_price": 799000,
         "property_type": "Land",
         "reason": "vacant land"
+      },
+      {
+        "address": "142 Lawrence Ave, Unit 1, Ocean Grove, NJ 07756",
+        "list_price": 799900,
+        "property_type": "Land",
+        "reason": "vacant land"
       }
     ],
-    "compared_to_week": "2026-12-14",
+    "compared_to_week": "2026-12-21",
     "new_listings": 0,
-    "price_drops": 0
+    "price_drops": 2
   },
   "listings": [
     {
       "id": "81-Pilgrim-Pathway,-Ocean-Grove,-NJ-07756",
       "address": "81 Pilgrim Pathway, Ocean Grove, NJ 07756",
-      "property_type": "Multi-Family",
+      "property_type": "Single Family",
       "beds": 5,
       "baths": 3,
       "sqft": 2094,
@@ -231,7 +231,7 @@
       "rating": "SUSTAINABLE_BREAKEVEN",
       "rating_label": "\u2705 Sustainable break-even",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 999000,
         "price_change": 0,
@@ -335,7 +335,7 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 1079000,
         "price_change": 0,
@@ -439,7 +439,7 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 869000,
         "price_change": 0,
@@ -543,12 +543,116 @@
       "rating": "DEPR_FUNDED_BREAKEVEN",
       "rating_label": "\ud83d\udfe2 Break-even over hold (depreciation-funded)",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 1145000,
         "price_change": 0,
         "price_change_pct": 0.0,
         "price_drop": false
+      }
+    },
+    {
+      "id": "144-Embury-Ave,-Ocean-Grove,-NJ-07756",
+      "address": "144 Embury Ave, Ocean Grove, NJ 07756",
+      "property_type": "Single Family",
+      "beds": 3,
+      "baths": 3,
+      "sqft": 1704,
+      "list_price": 750000,
+      "url": "https://www.rentcast.io/property/144-Embury-Ave,-Ocean-Grove,-NJ-07756",
+      "str_revenue": {
+        "gross_annual": 74316,
+        "peak_weekly": 5000,
+        "basis": "seasonal-model",
+        "by_season": {
+          "peak": {
+            "weeks": 11,
+            "weekly_rate": 5000,
+            "occupancy": 0.9,
+            "revenue": 49500
+          },
+          "shoulder": {
+            "weeks": 8,
+            "weekly_rate": 2750,
+            "occupancy": 0.6,
+            "revenue": 13200
+          },
+          "off": {
+            "weeks": 33,
+            "weekly_rate": 1600,
+            "occupancy": 0.22,
+            "revenue": 11616
+          }
+        }
+      },
+      "operating_expenses": {
+        "management": 11147,
+        "platform_fees": 2229,
+        "cleaning_net": 2973,
+        "supplies": 2229,
+        "capex_reserve": 3716,
+        "property_tax": 13425,
+        "insurance": 4500,
+        "maintenance": 7500,
+        "utilities": 4800,
+        "condo_fee": 0,
+        "ground_lease": 0,
+        "str_license": 750,
+        "total": 53269
+      },
+      "noi": 21047,
+      "financing": {
+        "loan_amount": 562500,
+        "annual_debt_service": 42665,
+        "year1_interest": 36377,
+        "cash_invested": 210000,
+        "down_payment_pct": 0.25,
+        "rate": 0.065
+      },
+      "depreciation": {
+        "building_basis": 450000,
+        "land_basis": 300000,
+        "bonus_depreciation_year1": 90000,
+        "straight_line_depreciation_per_year": 13091,
+        "depreciation_year1": 103091
+      },
+      "operating_income": {
+        "financed": {
+          "pretax_cash_flow": -21618,
+          "year1_tax_benefit": 43816,
+          "aftertax_cash_flow_year1": 22198,
+          "aftertax_cash_flow_stabilized": -11102
+        },
+        "all_cash": {
+          "pretax_cash_flow": 21047,
+          "year1_tax_benefit": 30356,
+          "aftertax_cash_flow_year1": 51403,
+          "aftertax_cash_flow_stabilized": 18103
+        }
+      },
+      "yields": {
+        "cap_rate": 0.0281,
+        "gross_yield": 0.0991,
+        "cash_on_cash": -0.1029
+      },
+      "breakeven": {
+        "down_payment_pct": 0.6595,
+        "horizon_years": 2
+      },
+      "flags": {
+        "breaks_even_purchase_year": true,
+        "breaks_even_sustained": false,
+        "breaks_even_operating_allcash": true
+      },
+      "rating": "CASHFLOW_NEGATIVE",
+      "rating_label": "\ud83d\udd34 Cash-flow negative",
+      "changes": {
+        "compared_to_week": "2026-12-21",
+        "is_new": false,
+        "prior_price": 769900,
+        "price_change": -19900,
+        "price_change_pct": -0.0258,
+        "price_drop": true
       }
     },
     {
@@ -647,7 +751,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 449000,
         "price_change": 0,
@@ -656,92 +760,92 @@
       }
     },
     {
-      "id": "144-Embury-Ave,-Ocean-Grove,-NJ-07756",
-      "address": "144 Embury Ave, Ocean Grove, NJ 07756",
+      "id": "107-Asbury-Ave,-Ocean-Grove,-NJ-07756",
+      "address": "107 Asbury Ave, Ocean Grove, NJ 07756",
       "property_type": "Single Family",
-      "beds": 3,
-      "baths": 3,
-      "sqft": 1704,
-      "list_price": 769900,
-      "url": "https://www.rentcast.io/property/144-Embury-Ave,-Ocean-Grove,-NJ-07756",
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 1210,
+      "list_price": 799900,
+      "url": "https://www.rentcast.io/property/107-Asbury-Ave,-Ocean-Grove,-NJ-07756",
       "str_revenue": {
-        "gross_annual": 74316,
-        "peak_weekly": 5000,
+        "gross_annual": 56480,
+        "peak_weekly": 3800,
         "basis": "seasonal-model",
         "by_season": {
           "peak": {
             "weeks": 11,
-            "weekly_rate": 5000,
+            "weekly_rate": 3800,
             "occupancy": 0.9,
-            "revenue": 49500
+            "revenue": 37620
           },
           "shoulder": {
             "weeks": 8,
-            "weekly_rate": 2750,
+            "weekly_rate": 2090,
             "occupancy": 0.6,
-            "revenue": 13200
+            "revenue": 10032
           },
           "off": {
             "weeks": 33,
-            "weekly_rate": 1600,
+            "weekly_rate": 1216,
             "occupancy": 0.22,
-            "revenue": 11616
+            "revenue": 8828
           }
         }
       },
       "operating_expenses": {
-        "management": 11147,
-        "platform_fees": 2229,
-        "cleaning_net": 2973,
-        "supplies": 2229,
-        "capex_reserve": 3716,
-        "property_tax": 13781,
-        "insurance": 4619,
-        "maintenance": 7699,
+        "management": 8472,
+        "platform_fees": 1694,
+        "cleaning_net": 2259,
+        "supplies": 1694,
+        "capex_reserve": 2824,
+        "property_tax": 14318,
+        "insurance": 4799,
+        "maintenance": 7999,
         "utilities": 4800,
         "condo_fee": 0,
         "ground_lease": 0,
         "str_license": 750,
-        "total": 53943
+        "total": 49609
       },
-      "noi": 20373,
+      "noi": 6871,
       "financing": {
-        "loan_amount": 577425,
-        "annual_debt_service": 43797,
-        "year1_interest": 37343,
-        "cash_invested": 215572,
+        "loan_amount": 599925,
+        "annual_debt_service": 45503,
+        "year1_interest": 38798,
+        "cash_invested": 223972,
         "down_payment_pct": 0.25,
         "rate": 0.065
       },
       "depreciation": {
-        "building_basis": 461940,
-        "land_basis": 307960,
-        "bonus_depreciation_year1": 92388,
-        "straight_line_depreciation_per_year": 13438,
-        "depreciation_year1": 105826
+        "building_basis": 479940,
+        "land_basis": 319960,
+        "bonus_depreciation_year1": 95988,
+        "straight_line_depreciation_per_year": 13962,
+        "depreciation_year1": 109950
       },
       "operating_income": {
         "financed": {
-          "pretax_cash_flow": -23424,
-          "year1_tax_benefit": 45434,
-          "aftertax_cash_flow_year1": 22011,
-          "aftertax_cash_flow_stabilized": -12173
+          "pretax_cash_flow": -38632,
+          "year1_tax_benefit": 52494,
+          "aftertax_cash_flow_year1": 13862,
+          "aftertax_cash_flow_stabilized": -21653
         },
         "all_cash": {
-          "pretax_cash_flow": 20373,
-          "year1_tax_benefit": 31618,
-          "aftertax_cash_flow_year1": 51991,
-          "aftertax_cash_flow_stabilized": 17807
+          "pretax_cash_flow": 6871,
+          "year1_tax_benefit": 38139,
+          "aftertax_cash_flow_year1": 45010,
+          "aftertax_cash_flow_stabilized": 9495
         }
       },
       "yields": {
-        "cap_rate": 0.0265,
-        "gross_yield": 0.0965,
-        "cash_on_cash": -0.1087
+        "cap_rate": 0.0086,
+        "gross_yield": 0.0706,
+        "cash_on_cash": -0.1725
       },
       "breakeven": {
-        "down_payment_pct": 0.6789,
-        "horizon_years": 2
+        "down_payment_pct": 0.8958,
+        "horizon_years": 1
       },
       "flags": {
         "breaks_even_purchase_year": true,
@@ -751,12 +855,12 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
-        "prior_price": 769900,
-        "price_change": 0,
-        "price_change_pct": 0.0,
-        "price_drop": false
+        "prior_price": 825000,
+        "price_change": -25100,
+        "price_change_pct": -0.0304,
+        "price_drop": true
       }
     },
     {
@@ -855,113 +959,9 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 1175000,
-        "price_change": 0,
-        "price_change_pct": 0.0,
-        "price_drop": false
-      }
-    },
-    {
-      "id": "107-Asbury-Ave,-Ocean-Grove,-NJ-07756",
-      "address": "107 Asbury Ave, Ocean Grove, NJ 07756",
-      "property_type": "Single Family",
-      "beds": 2,
-      "baths": 1.5,
-      "sqft": 1210,
-      "list_price": 825000,
-      "url": "https://www.rentcast.io/property/107-Asbury-Ave,-Ocean-Grove,-NJ-07756",
-      "str_revenue": {
-        "gross_annual": 56480,
-        "peak_weekly": 3800,
-        "basis": "seasonal-model",
-        "by_season": {
-          "peak": {
-            "weeks": 11,
-            "weekly_rate": 3800,
-            "occupancy": 0.9,
-            "revenue": 37620
-          },
-          "shoulder": {
-            "weeks": 8,
-            "weekly_rate": 2090,
-            "occupancy": 0.6,
-            "revenue": 10032
-          },
-          "off": {
-            "weeks": 33,
-            "weekly_rate": 1216,
-            "occupancy": 0.22,
-            "revenue": 8828
-          }
-        }
-      },
-      "operating_expenses": {
-        "management": 8472,
-        "platform_fees": 1694,
-        "cleaning_net": 2259,
-        "supplies": 1694,
-        "capex_reserve": 2824,
-        "property_tax": 14768,
-        "insurance": 4950,
-        "maintenance": 8250,
-        "utilities": 4800,
-        "condo_fee": 0,
-        "ground_lease": 0,
-        "str_license": 750,
-        "total": 50461
-      },
-      "noi": 6019,
-      "financing": {
-        "loan_amount": 618750,
-        "annual_debt_service": 46931,
-        "year1_interest": 40015,
-        "cash_invested": 231000,
-        "down_payment_pct": 0.25,
-        "rate": 0.065
-      },
-      "depreciation": {
-        "building_basis": 495000,
-        "land_basis": 330000,
-        "bonus_depreciation_year1": 99000,
-        "straight_line_depreciation_per_year": 14400,
-        "depreciation_year1": 113400
-      },
-      "operating_income": {
-        "financed": {
-          "pretax_cash_flow": -40912,
-          "year1_tax_benefit": 54537,
-          "aftertax_cash_flow_year1": 13625,
-          "aftertax_cash_flow_stabilized": -23005
-        },
-        "all_cash": {
-          "pretax_cash_flow": 6019,
-          "year1_tax_benefit": 39731,
-          "aftertax_cash_flow_year1": 45750,
-          "aftertax_cash_flow_stabilized": 9120
-        }
-      },
-      "yields": {
-        "cap_rate": 0.0073,
-        "gross_yield": 0.0685,
-        "cash_on_cash": -0.1771
-      },
-      "breakeven": {
-        "down_payment_pct": 0.9115,
-        "horizon_years": 1
-      },
-      "flags": {
-        "breaks_even_purchase_year": true,
-        "breaks_even_sustained": false,
-        "breaks_even_operating_allcash": true
-      },
-      "rating": "CASHFLOW_NEGATIVE",
-      "rating_label": "\ud83d\udd34 Cash-flow negative",
-      "changes": {
-        "compared_to_week": "2026-12-14",
-        "is_new": false,
-        "prior_price": 825000,
         "price_change": 0,
         "price_change_pct": 0.0,
         "price_drop": false
@@ -1063,7 +1063,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 1111111,
         "price_change": 0,
@@ -1167,7 +1167,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 1599000,
         "price_change": 0,
@@ -1271,7 +1271,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 2500000,
         "price_change": 0,
@@ -1375,7 +1375,7 @@
       "rating": "CASHFLOW_NEGATIVE",
       "rating_label": "\ud83d\udd34 Cash-flow negative",
       "changes": {
-        "compared_to_week": "2026-12-14",
+        "compared_to_week": "2026-12-21",
         "is_new": false,
         "prior_price": 2750000,
         "price_change": 0,
