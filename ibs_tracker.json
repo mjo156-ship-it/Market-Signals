@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T21:06:45.104797",
+  "updated_at": "2026-12-28T21:06:58.203521",
   "gate_state": {
     "SPY": "OUT",
     "QQQ": "OUT",
@@ -1121,10 +1121,10 @@
       "own_rsi10": 34.3,
       "breadth": 0,
       "entry_price": 705.3599853515625,
-      "fwd_1d": null,
-      "fwd_5d": null,
-      "fwd_10d": null,
-      "matured": false
+      "fwd_1d": -1.114,
+      "fwd_5d": 3.47,
+      "fwd_10d": 5.07,
+      "matured": true
     },
     {
       "date": "2026-12-14",
@@ -1174,11 +1174,11 @@
   ],
   "rolling": {
     "gate_entry_SPY": {
-      "trailing_n": 11,
-      "trailing_wr": 0.5455,
-      "trailing_avg_1d": 0.163,
-      "brier": 0.254,
-      "status": "FALTERING"
+      "trailing_n": 12,
+      "trailing_wr": 0.5833,
+      "trailing_avg_1d": 0.057,
+      "brier": 0.2447,
+      "status": "WATCH"
     },
     "gate_entry_TQQQ": {
       "trailing_n": 12,
