@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-28",
  "captured": 225,
  "auto_added": [
   {
@@ -600,6 +600,12 @@
    "id": "Pjtk7kc8qrE4TeIhz5Im",
    "name": "SPMO, Value or Defensive (16/16/.7)",
    "created_at": "2026-12-18",
+   "is_draft": true
+  },
+  {
+   "id": "1TS9SKwx3T24JuMZgQFm",
+   "name": "Copy of D- QLD/QQQ back to 2006 (78/24/.53)",
+   "created_at": "2026-12-24",
    "is_draft": true
   }
  ]
