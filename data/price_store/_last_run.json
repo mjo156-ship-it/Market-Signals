@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T21:07:00.438925",
+  "timestamp": "2026-12-29T09:52:28.582725",
   "ok": [
     "AMD",
     "AMZN",
@@ -95,12 +95,14 @@
   ],
   "failed": [],
   "skipped": [],
-  "actions_detected": [],
-  "quarantined": 0,
-  "rows_written": 458,
+  "actions_detected": [
+    "USDU"
+  ],
+  "quarantined": 1,
+  "rows_written": 3638,
   "coverage": {
     "tickers": 91,
-    "latest_date": "2026-12-28",
-    "total_rows": 409285
+    "latest_date": "2026-12-29",
+    "total_rows": 409286
   }
 }
