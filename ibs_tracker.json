@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:06:58.203521",
+  "updated_at": "2026-12-29T21:07:00.839092",
   "gate_state": {
     "SPY": "OUT",
     "QQQ": "OUT",
@@ -1136,10 +1136,10 @@
       "own_rsi10": 39.7,
       "breadth": 0,
       "entry_price": 44.060001373291016,
-      "fwd_1d": null,
-      "fwd_5d": null,
-      "fwd_10d": null,
-      "matured": false
+      "fwd_1d": -2.592,
+      "fwd_5d": 22.941,
+      "fwd_10d": 20.715,
+      "matured": true
     },
     {
       "date": "2026-12-14",
@@ -1151,10 +1151,10 @@
       "own_rsi10": 40.0,
       "breadth": 0,
       "entry_price": 30.65999984741211,
-      "fwd_1d": null,
-      "fwd_5d": null,
-      "fwd_10d": null,
-      "matured": false
+      "fwd_1d": -1.906,
+      "fwd_5d": 44.007,
+      "fwd_10d": 20.92,
+      "matured": true
     },
     {
       "date": "2026-12-14",
@@ -1166,10 +1166,10 @@
       "own_rsi10": 37.9,
       "breadth": 0,
       "entry_price": 76.36000061035156,
-      "fwd_1d": null,
-      "fwd_5d": null,
-      "fwd_10d": null,
-      "matured": false
+      "fwd_1d": -2.315,
+      "fwd_5d": 32.053,
+      "fwd_10d": 26.082,
+      "matured": true
     }
   ],
   "rolling": {
@@ -1181,24 +1181,24 @@
       "status": "WATCH"
     },
     "gate_entry_TQQQ": {
-      "trailing_n": 12,
-      "trailing_wr": 0.4167,
-      "trailing_avg_1d": 0.365,
-      "brier": 0.2729,
+      "trailing_n": 13,
+      "trailing_wr": 0.4615,
+      "trailing_avg_1d": 0.137,
+      "brier": 0.2648,
       "status": "FALTERING"
     },
     "gate_entry_SOXL": {
-      "trailing_n": 11,
-      "trailing_wr": 0.3636,
-      "trailing_avg_1d": -3.762,
-      "brier": 0.2699,
+      "trailing_n": 12,
+      "trailing_wr": 0.4167,
+      "trailing_avg_1d": -3.607,
+      "brier": 0.2635,
       "status": "FALTERING"
     },
     "gate_entry_TECL": {
-      "trailing_n": 9,
-      "trailing_wr": 0.5556,
-      "trailing_avg_1d": 3.654,
-      "brier": 0.2471,
+      "trailing_n": 10,
+      "trailing_wr": 0.6,
+      "trailing_avg_1d": 3.057,
+      "brier": 0.241,
       "status": "OK"
     },
     "conviction_1.5x_TQQQ": {

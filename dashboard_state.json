@@ -1,7 +1,7 @@
 {
-  "generated_at_local": "2026-12-29T14:46:43.424267",
-  "generated_at_utc": "2026-12-29T14:46:43.424275Z",
-  "mode": "open",
+  "generated_at_local": "2026-12-29T21:07:01.609396",
+  "generated_at_utc": "2026-12-29T21:07:01.609404Z",
+  "mode": "close",
   "summary": {
     "total_alerts": 5,
     "buy_count": 1,
@@ -16,486 +16,481 @@
     },
     {
       "title": "\ud83d\udfe2 Z-SCORE QQQ_RSP FIRED",
-      "message": "QQQ/RSP detrended z = -1.60\u03c3 \u2264 -1.5\u03c3\n   \u2192 Long TQQQ 20d (vs QQQ default): +11.47pp edge, MDD -52% | n=35 ep\n   \u2192 Hold 20 trading days from entry, then return to QQQ default\n   \u2192 Last fire: 2026-12-29 (0d ago)",
+      "message": "QQQ/RSP detrended z = -1.69\u03c3 \u2264 -1.5\u03c3\n   \u2192 Long TQQQ 20d (vs QQQ default): +11.47pp edge, MDD -52% | n=35 ep\n   \u2192 Hold 20 trading days from entry, then return to QQQ default\n   \u2192 Last fire: 2026-12-29 (0d ago)",
       "category": "buy"
     },
     {
       "title": "\u26a0\ufe0f IBS FALTERING",
-      "message": "gate_entry_SOXL trailing WR 36% vs baseline 56% [lo 52%], n=11 \u2014 investigate/suspend this tier by hand",
+      "message": "gate_entry_SOXL trailing WR 42% vs baseline 56% [lo 52%], n=12 \u2014 investigate/suspend this tier by hand",
       "category": "warning"
     },
     {
       "title": "\u26a0\ufe0f IBS FALTERING",
-      "message": "gate_entry_TQQQ trailing WR 42% vs baseline 59% [lo 54%], n=12 \u2014 investigate/suspend this tier by hand",
+      "message": "gate_entry_TQQQ trailing WR 46% vs baseline 59% [lo 54%], n=13 \u2014 investigate/suspend this tier by hand",
       "category": "warning"
     },
     {
       "title": "\ud83d\udd35 MERGED TRIGGERS: L5_DEFAULT",
-      "message": "Resolved branch: L5_DEFAULT -> target CTA + KMLM (50/50)\n   (Composer executes this symphony automatically at 3:45 PM ET \u2014\n    this alert is state observation only, not a trade instruction.)\n\nBranch state (top-down, first match wins):\n   -      L1  LABU RSI=44.8 (needs <25)\n   -      L2A SPY 738.04/SMA200 733.66 | UPRO 125.88/SMA200 134.63 | UPRO SMA25 118.96\n   -      L2B QQQ 677.84/SMA200 687.49 | TQQQ 53.78/SMA200 65.31 | TQQQ SMA20 50.01\n   -      L2C GDXJ RSI=44.2 (needs <21)\n   -      L3  CPER 32.65/EMA9 32.58 | SPY 738.04/EMA9 729.80 | COPX 60.47/EMA9 60.77\n   -      L4  SPHB RSI=56.6 (needs >77) / XLP RSI=51.7 (needs <40)  [vestigial leg]\n          L5  default rotation by RSI(14): CTA 34.4, KMLM 37.8, DBMF 54.1, MNA 55.1 -> bottom-2\n\n\u26a0\ufe0f Near threshold (may flip before the 3:45 PM Composer rebalance):\n   \u2022 L3: COPX price -0.50% vs EMA9 (needs >)",
+      "message": "Resolved branch: L5_DEFAULT -> target CTA + KMLM (50/50)\n   (Composer executes this symphony automatically at 3:45 PM ET \u2014\n    this alert is state observation only, not a trade instruction.)\n\nBranch state (top-down, first match wins):\n   -      L1  LABU RSI=41.8 (needs <25)\n   -      L2A SPY 736.23/SMA200 733.65 | UPRO 124.73/SMA200 134.63 | UPRO SMA25 118.91\n   -      L2B QQQ 674.72/SMA200 687.47 | TQQQ 53.01/SMA200 65.31 | TQQQ SMA20 49.97\n   -      L2C GDXJ RSI=40.3 (needs <21)\n   -      L3  CPER 32.33/EMA9 32.51 | SPY 736.23/EMA9 729.44 | COPX 59.79/EMA9 60.64\n   -      L4  SPHB RSI=54.5 (needs >77) / XLP RSI=53.6 (needs <40)  [vestigial leg]\n          L5  default rotation by RSI(14): CTA 31.3, KMLM 38.4, MNA 50.6, DBMF 57.1 -> bottom-2\n\n\u26a0\ufe0f Near threshold (may flip before the 3:45 PM Composer rebalance):\n   \u2022 L3: CPER price -0.56% vs EMA9 (needs >)\n   \u2022 L3: SPY price +0.93% vs EMA9 (needs <)",
       "category": "watch"
     }
   ],
   "indicators": {
     "SMH": {
-      "price": 448.18,
-      "rsi10": 50.3,
-      "rsi50": 46.2,
-      "sma200": 528.58,
-      "sma50": 471.92,
-      "ema21": 448.41,
-      "pct_above_sma200": -15.21
+      "price": 444.03,
+      "rsi10": 48.6,
+      "rsi50": 45.9,
+      "sma200": 528.56,
+      "sma50": 471.84,
+      "ema21": 448.03,
+      "pct_above_sma200": -15.99
     },
     "SPY": {
-      "price": 738.04,
-      "rsi10": 60.5,
-      "rsi50": 50.0,
-      "sma200": 733.66,
-      "sma50": 735.38,
-      "ema21": 725.81,
-      "pct_above_sma200": 0.6
+      "price": 736.23,
+      "rsi10": 58.9,
+      "rsi50": 49.7,
+      "sma200": 733.65,
+      "sma50": 735.34,
+      "ema21": 725.64,
+      "pct_above_sma200": 0.35
     },
     "QQQ": {
-      "price": 677.84,
-      "rsi10": 59.1,
-      "rsi50": 49.5,
-      "sma200": 687.49,
-      "sma50": 670.19,
-      "ema21": 663.84,
-      "pct_above_sma200": -1.4
+      "price": 674.72,
+      "rsi10": 57.0,
+      "rsi50": 49.1,
+      "sma200": 687.47,
+      "sma50": 670.13,
+      "ema21": 663.55,
+      "pct_above_sma200": -1.85
     },
     "IWM": {
-      "price": 267.17,
-      "rsi10": 50.7,
-      "rsi50": 46.9,
+      "price": 266.58,
+      "rsi10": 49.3,
+      "rsi50": 46.7,
       "sma200": 278.83,
-      "sma50": 271.24,
-      "ema21": 267.13,
-      "pct_above_sma200": -4.18
+      "sma50": 271.23,
+      "ema21": 267.08,
+      "pct_above_sma200": -4.39
     },
     "XLK": {
-      "price": 167.17,
-      "rsi10": 57.1,
-      "rsi50": 48.2,
-      "sma200": 173.54,
-      "sma50": 168.08,
-      "ema21": 163.86,
-      "pct_above_sma200": -3.67
+      "price": 166.3,
+      "rsi10": 55.3,
+      "rsi50": 48.0,
+      "sma200": 173.53,
+      "sma50": 168.06,
+      "ema21": 163.78,
+      "pct_above_sma200": -4.17
     },
     "XLP": {
-      "price": 89.0,
-      "rsi10": 51.7,
-      "rsi50": 53.2,
+      "price": 89.22,
+      "rsi10": 53.6,
+      "rsi50": 53.5,
       "sma200": 83.97,
       "sma50": 89.17,
-      "ema21": 88.85,
-      "pct_above_sma200": 6.0
+      "ema21": 88.87,
+      "pct_above_sma200": 6.26
     },
     "XLU": {
-      "price": 43.41,
-      "rsi10": 57.5,
-      "rsi50": 52.2,
+      "price": 43.6,
+      "rsi10": 61.4,
+      "rsi50": 52.8,
       "sma200": 43.31,
       "sma50": 42.92,
-      "ema21": 42.99,
-      "pct_above_sma200": 0.23
+      "ema21": 43.01,
+      "pct_above_sma200": 0.68
     },
     "XLV": {
-      "price": 181.39,
-      "rsi10": 56.8,
-      "rsi50": 54.6,
+      "price": 181.73,
+      "rsi10": 58.1,
+      "rsi50": 54.8,
       "sma200": 162.77,
-      "sma50": 181.56,
-      "ema21": 180.1,
-      "pct_above_sma200": 11.44
+      "sma50": 181.57,
+      "ema21": 180.14,
+      "pct_above_sma200": 11.65
     },
     "GLD": {
-      "price": 327.67,
-      "rsi10": 37.6,
-      "rsi50": 42.2,
-      "sma200": 389.23,
-      "sma50": 349.51,
-      "ema21": 336.6,
-      "pct_above_sma200": -15.81
+      "price": 324.29,
+      "rsi10": 34.4,
+      "rsi50": 41.6,
+      "sma200": 389.21,
+      "sma50": 349.44,
+      "ema21": 336.29,
+      "pct_above_sma200": -16.68
     },
     "TLT": {
-      "price": 79.32,
-      "rsi10": 34.5,
-      "rsi50": 47.4,
+      "price": 79.45,
+      "rsi10": 35.9,
+      "rsi50": 47.7,
       "sma200": 81.35,
       "sma50": 80.3,
-      "ema21": 80.23,
-      "pct_above_sma200": -2.5
+      "ema21": 80.24,
+      "pct_above_sma200": -2.34
     },
     "HYG": {
-      "price": 76.23,
-      "rsi10": 61.0,
-      "rsi50": 49.8,
+      "price": 76.28,
+      "rsi10": 63.9,
+      "rsi50": 50.2,
       "sma200": 76.6,
       "sma50": 75.99,
       "ema21": 76.01,
-      "pct_above_sma200": -0.49
+      "pct_above_sma200": -0.42
     },
     "LQD": {
-      "price": 102.68,
-      "rsi10": 40.7,
-      "rsi50": 48.5,
+      "price": 102.79,
+      "rsi10": 43.3,
+      "rsi50": 48.9,
       "sma200": 103.93,
       "sma50": 102.84,
-      "ema21": 102.97,
-      "pct_above_sma200": -1.19
+      "ema21": 102.98,
+      "pct_above_sma200": -1.09
     },
     "TMV": {
-      "price": 45.76,
-      "rsi10": 66.9,
-      "rsi50": 53.6,
+      "price": 45.58,
+      "rsi10": 65.7,
+      "rsi50": 53.3,
       "sma200": 41.29,
-      "sma50": 43.87,
-      "ema21": 44.19,
-      "pct_above_sma200": 10.82
+      "sma50": 43.86,
+      "ema21": 44.17,
+      "pct_above_sma200": 10.39
     },
     "USDU": {
-      "price": 27.49,
-      "rsi10": 62.1,
-      "rsi50": 64.6,
+      "price": 27.62,
+      "rsi10": 68.1,
+      "rsi50": 66.1,
       "sma200": 25.98,
       "sma50": 26.88,
-      "ema21": 27.31,
-      "pct_above_sma200": 5.83
+      "ema21": 27.32,
+      "pct_above_sma200": 6.35
     },
     "UCO": {
-      "price": 46.86,
-      "rsi10": 47.1,
-      "rsi50": 48.2,
-      "sma200": 46.3,
-      "sma50": 52.44,
-      "ema21": 47.69,
-      "pct_above_sma200": 1.22
+      "price": 45.66,
+      "rsi10": 42.8,
+      "rsi50": 47.4,
+      "sma200": 46.29,
+      "sma50": 52.42,
+      "ema21": 47.58,
+      "pct_above_sma200": -1.36
     },
     "BOIL": {
-      "price": 15.1,
-      "rsi10": 32.5,
-      "rsi50": 44.2,
+      "price": 15.21,
+      "rsi10": 32.9,
+      "rsi50": 44.3,
       "sma200": 23.09,
       "sma50": 18.03,
-      "ema21": 17.84,
-      "pct_above_sma200": -34.62
+      "ema21": 17.85,
+      "pct_above_sma200": -34.12
     },
     "UVXY": {
-      "price": 15.51,
-      "rsi10": 33.8,
-      "rsi50": 45.6,
-      "sma200": 26.52,
+      "price": 15.76,
+      "rsi10": 34.8,
+      "rsi50": 45.8,
+      "sma200": 26.53,
       "sma50": 19.89,
-      "ema21": 19.04,
-      "pct_above_sma200": -41.52
+      "ema21": 19.07,
+      "pct_above_sma200": -40.59
     },
     "EDC": {
-      "price": 44.4,
-      "rsi10": 46.5,
-      "rsi50": 43.9,
-      "sma200": 70.44,
-      "sma50": 50.89,
-      "ema21": 45.77,
-      "pct_above_sma200": -36.96
+      "price": 43.71,
+      "rsi10": 44.3,
+      "rsi50": 43.6,
+      "sma200": 70.43,
+      "sma50": 50.88,
+      "ema21": 45.71,
+      "pct_above_sma200": -37.94
     },
     "YINN": {
-      "price": 19.55,
-      "rsi10": 52.9,
-      "rsi50": 44.1,
+      "price": 19.11,
+      "rsi10": 48.4,
+      "rsi50": 43.5,
       "sma200": 26.9,
-      "sma50": 20.85,
-      "ema21": 19.36,
-      "pct_above_sma200": -27.33
+      "sma50": 20.84,
+      "ema21": 19.32,
+      "pct_above_sma200": -28.96
     },
     "KORU": {
-      "price": 6.23,
-      "rsi10": 43.8,
-      "rsi50": 44.1,
+      "price": 5.97,
+      "rsi10": 41.5,
+      "rsi50": 43.9,
       "sma200": 21.89,
-      "sma50": 8.0,
-      "ema21": 6.84,
-      "pct_above_sma200": -71.54
+      "sma50": 7.99,
+      "ema21": 6.82,
+      "pct_above_sma200": -72.75
     },
     "EURL": {
-      "price": 38.86,
-      "rsi10": 54.3,
-      "rsi50": 47.1,
+      "price": 38.18,
+      "rsi10": 50.3,
+      "rsi50": 46.5,
       "sma200": 43.62,
-      "sma50": 40.26,
-      "ema21": 38.28,
-      "pct_above_sma200": -10.92
+      "sma50": 40.24,
+      "ema21": 38.22,
+      "pct_above_sma200": -12.47
     },
     "INDL": {
-      "price": 46.81,
-      "rsi10": 31.1,
-      "rsi50": 51.2,
+      "price": 47.0,
+      "rsi10": 32.2,
+      "rsi50": 51.5,
       "sma200": 44.46,
       "sma50": 46.82,
-      "ema21": 48.75,
-      "pct_above_sma200": 5.29
+      "ema21": 48.76,
+      "pct_above_sma200": 5.71
     },
     "BTC-USD": {
-      "price": 48264.81,
-      "rsi10": 48.3,
-      "rsi50": 39.2,
-      "sma200": 68173.25,
-      "sma50": 54493.87,
-      "ema21": 48843.2,
-      "pct_above_sma200": -29.2
+      "price": 48023.2,
+      "rsi10": 47.2,
+      "rsi50": 39.0,
+      "sma200": 68172.04,
+      "sma50": 54489.03,
+      "ema21": 48821.24,
+      "pct_above_sma200": -29.56
     },
     "AMD": {
-      "price": 478.57,
-      "rsi10": 52.7,
+      "price": 476.95,
+      "rsi10": 52.2,
       "rsi50": 49.5,
-      "sma200": 460.94,
-      "sma50": 482.88,
-      "ema21": 469.99,
-      "pct_above_sma200": 3.83
+      "sma200": 460.93,
+      "sma50": 482.85,
+      "ema21": 469.84,
+      "pct_above_sma200": 3.48
     },
     "NVDA": {
-      "price": 141.32,
-      "rsi10": 51.3,
-      "rsi50": 42.5,
-      "sma200": 197.17,
-      "sma50": 164.07,
-      "ema21": 141.31,
-      "pct_above_sma200": -28.33
+      "price": 140.11,
+      "rsi10": 49.9,
+      "rsi50": 42.3,
+      "sma200": 197.16,
+      "sma50": 164.04,
+      "ema21": 141.2,
+      "pct_above_sma200": -28.94
     },
     "NAIL": {
-      "price": 22.81,
-      "rsi10": 30.3,
+      "price": 22.89,
+      "rsi10": 30.6,
       "rsi50": 43.8,
       "sma200": 36.55,
       "sma50": 30.79,
-      "ema21": 26.59,
-      "pct_above_sma200": -37.59
+      "ema21": 26.6,
+      "pct_above_sma200": -37.37
     },
     "CURE": {
-      "price": 153.2,
-      "rsi10": 51.7,
-      "rsi50": 52.3,
-      "sma200": 122.67,
-      "sma50": 158.54,
-      "ema21": 152.59,
-      "pct_above_sma200": 24.88
+      "price": 155.39,
+      "rsi10": 55.6,
+      "rsi50": 52.9,
+      "sma200": 122.68,
+      "sma50": 158.58,
+      "ema21": 152.79,
+      "pct_above_sma200": 26.66
     },
     "FAS": {
-      "price": 155.99,
-      "rsi10": 57.0,
-      "rsi50": 49.5,
+      "price": 155.2,
+      "rsi10": 55.7,
+      "rsi50": 49.3,
       "sma200": 151.94,
-      "sma50": 160.08,
-      "ema21": 152.09,
-      "pct_above_sma200": 2.66
+      "sma50": 160.07,
+      "ema21": 152.02,
+      "pct_above_sma200": 2.15
     },
     "LABU": {
-      "price": 227.32,
-      "rsi10": 44.8,
-      "rsi50": 49.0,
-      "sma200": 229.17,
-      "sma50": 232.44,
-      "ema21": 234.67,
-      "pct_above_sma200": -0.81
+      "price": 222.55,
+      "rsi10": 41.8,
+      "rsi50": 48.5,
+      "sma200": 229.14,
+      "sma50": 232.35,
+      "ema21": 234.24,
+      "pct_above_sma200": -2.88
     },
     "TQQQ": {
-      "price": 53.78,
-      "rsi10": 57.2,
-      "rsi50": 47.2,
+      "price": 53.01,
+      "rsi10": 54.9,
+      "rsi50": 46.9,
       "sma200": 65.31,
-      "sma50": 54.95,
-      "ema21": 51.42,
-      "pct_above_sma200": -17.66
+      "sma50": 54.94,
+      "ema21": 51.35,
+      "pct_above_sma200": -18.83
     },
     "SOXL": {
-      "price": 37.95,
-      "rsi10": 46.3,
-      "rsi50": 43.6,
+      "price": 37.15,
+      "rsi10": 45.2,
+      "rsi50": 43.5,
       "sma200": 120.79,
-      "sma50": 54.27,
-      "ema21": 40.92,
-      "pct_above_sma200": -68.58
+      "sma50": 54.26,
+      "ema21": 40.85,
+      "pct_above_sma200": -69.24
     },
     "TECL": {
-      "price": 97.66,
-      "rsi10": 53.1,
-      "rsi50": 45.2,
+      "price": 96.34,
+      "rsi10": 51.6,
+      "rsi50": 45.0,
       "sma200": 143.16,
-      "sma50": 112.0,
-      "ema21": 95.72,
-      "pct_above_sma200": -31.78
+      "sma50": 111.97,
+      "ema21": 95.6,
+      "pct_above_sma200": -32.7
     },
     "DRN": {
-      "price": 10.84,
-      "rsi10": 68.3,
-      "rsi50": 54.6,
+      "price": 10.72,
+      "rsi10": 64.0,
+      "rsi50": 53.9,
       "sma200": 10.07,
-      "sma50": 9.88,
-      "ema21": 10.22,
-      "pct_above_sma200": 7.67
+      "sma50": 9.87,
+      "ema21": 10.21,
+      "pct_above_sma200": 6.49
     },
     "UPRO": {
-      "price": 125.88,
-      "rsi10": 59.1,
-      "rsi50": 48.0,
+      "price": 124.73,
+      "rsi10": 57.0,
+      "rsi50": 47.7,
       "sma200": 134.63,
-      "sma50": 128.46,
-      "ema21": 120.98,
-      "pct_above_sma200": -6.5
+      "sma50": 128.44,
+      "ema21": 120.87,
+      "pct_above_sma200": -7.35
     },
     "VOOV": {
-      "price": 228.79,
-      "rsi10": 61.1,
-      "rsi50": 52.9,
+      "price": 228.89,
+      "rsi10": 61.3,
+      "rsi50": 53.0,
       "sma200": 219.81,
       "sma50": 227.4,
-      "ema21": 225.86,
-      "pct_above_sma200": 4.09
+      "ema21": 225.87,
+      "pct_above_sma200": 4.13
     },
     "VOOG": {
-      "price": 77.97,
-      "rsi10": 58.9,
-      "rsi50": 48.6,
+      "price": 77.54,
+      "rsi10": 56.3,
+      "rsi50": 48.2,
       "sma200": 79.88,
-      "sma50": 77.92,
-      "ema21": 76.46,
-      "pct_above_sma200": -2.39
+      "sma50": 77.91,
+      "ema21": 76.42,
+      "pct_above_sma200": -2.92
     },
     "VTV": {
-      "price": 223.12,
-      "rsi10": 60.5,
-      "rsi50": 52.4,
+      "price": 223.08,
+      "rsi10": 60.3,
+      "rsi50": 52.3,
       "sma200": 214.55,
       "sma50": 222.35,
       "ema21": 220.44,
-      "pct_above_sma200": 4.0
+      "pct_above_sma200": 3.98
     },
     "QQQE": {
-      "price": 115.31,
-      "rsi10": 56.6,
-      "rsi50": 49.9,
+      "price": 114.94,
+      "rsi10": 55.0,
+      "rsi50": 49.6,
       "sma200": 114.95,
-      "sma50": 114.29,
-      "ema21": 113.82,
-      "pct_above_sma200": 0.31
+      "sma50": 114.28,
+      "ema21": 113.79,
+      "pct_above_sma200": -0.01
     },
     "XLE": {
-      "price": 62.69,
-      "rsi10": 63.0,
-      "rsi50": 51.6,
+      "price": 63.12,
+      "rsi10": 65.1,
+      "rsi50": 52.1,
       "sma200": 59.69,
-      "sma50": 62.85,
-      "ema21": 61.07,
-      "pct_above_sma200": 5.02
+      "sma50": 62.86,
+      "ema21": 61.11,
+      "pct_above_sma200": 5.75
     },
     "XLF": {
-      "price": 56.07,
-      "rsi10": 59.1,
-      "rsi50": 51.3,
+      "price": 55.95,
+      "rsi10": 57.9,
+      "rsi50": 51.0,
       "sma200": 54.13,
-      "sma50": 56.07,
-      "ema21": 55.37,
-      "pct_above_sma200": 3.58
+      "sma50": 56.06,
+      "ema21": 55.36,
+      "pct_above_sma200": 3.36
     },
     "RSP": {
-      "price": 217.48,
-      "rsi10": 59.9,
-      "rsi50": 52.5,
+      "price": 217.38,
+      "rsi10": 59.5,
+      "rsi50": 52.4,
       "sma200": 209.44,
       "sma50": 215.87,
-      "ema21": 214.96,
-      "pct_above_sma200": 3.84
+      "ema21": 214.95,
+      "pct_above_sma200": 3.79
     },
     "SPHB": {
-      "price": 135.6,
-      "rsi10": 56.6,
-      "rsi50": 49.5,
+      "price": 134.66,
+      "rsi10": 54.5,
+      "rsi50": 49.2,
       "sma200": 139.15,
-      "sma50": 132.58,
-      "ema21": 132.63,
-      "pct_above_sma200": -2.55
+      "sma50": 132.56,
+      "ema21": 132.55,
+      "pct_above_sma200": -3.23
     },
     "CPER": {
-      "price": 32.65,
-      "rsi10": 45.4,
-      "rsi50": 41.9,
+      "price": 32.33,
+      "rsi10": 40.9,
+      "rsi50": 41.2,
       "sma200": 37.53,
       "sma50": 35.33,
-      "ema21": 33.02,
-      "pct_above_sma200": -13.02
+      "ema21": 32.99,
+      "pct_above_sma200": -13.86
     },
     "COPX": {
-      "price": 60.47,
-      "rsi10": 43.6,
-      "rsi50": 42.4,
-      "sma200": 78.81,
-      "sma50": 66.38,
-      "ema21": 61.76,
-      "pct_above_sma200": -23.27
+      "price": 59.79,
+      "rsi10": 40.6,
+      "rsi50": 42.0,
+      "sma200": 78.8,
+      "sma50": 66.36,
+      "ema21": 61.7,
+      "pct_above_sma200": -24.13
     },
     "GDXJ": {
-      "price": 92.34,
-      "rsi10": 44.2,
-      "rsi50": 46.0,
-      "sma200": 110.01,
-      "sma50": 97.06,
-      "ema21": 94.25,
-      "pct_above_sma200": -16.06
+      "price": 90.72,
+      "rsi10": 40.3,
+      "rsi50": 45.4,
+      "sma200": 110.0,
+      "sma50": 97.03,
+      "ema21": 94.11,
+      "pct_above_sma200": -17.52
     },
     "MNA": {
-      "price": 36.84,
-      "rsi10": 57.9,
-      "rsi50": 51.7,
+      "price": 36.76,
+      "rsi10": 51.0,
+      "rsi50": 50.5,
       "sma200": 36.59,
       "sma50": 36.78,
-      "ema21": 36.75,
-      "pct_above_sma200": 0.68
+      "ema21": 36.74,
+      "pct_above_sma200": 0.45
     },
     "USD": {
-      "price": 44.33,
-      "rsi10": 51.7,
-      "rsi50": 44.1,
-      "sma200": 76.5,
-      "sma50": 52.75,
-      "ema21": 44.0,
-      "pct_above_sma200": -42.05
+      "price": 43.34,
+      "rsi10": 49.5,
+      "rsi50": 43.8,
+      "sma200": 76.49,
+      "sma50": 52.73,
+      "ema21": 43.91,
+      "pct_above_sma200": -43.34
     },
     "CTA": {
-      "price": 23.72,
-      "rsi10": 33.4,
-      "rsi50": 41.6,
+      "price": 23.47,
+      "rsi10": 28.9,
+      "rsi50": 40.9,
       "sma200": 27.55,
       "sma50": 26.2,
-      "ema21": 24.6,
-      "pct_above_sma200": -13.91
+      "ema21": 24.58,
+      "pct_above_sma200": -14.84
     },
     "DBMF": {
-      "price": 32.03,
-      "rsi10": 57.2,
-      "rsi50": 51.6,
+      "price": 32.15,
+      "rsi10": 61.6,
+      "rsi50": 52.3,
       "sma200": 31.2,
       "sma50": 31.99,
-      "ema21": 31.88,
-      "pct_above_sma200": 2.66
+      "ema21": 31.89,
+      "pct_above_sma200": 3.07
     },
     "KMLM": {
-      "price": 28.14,
-      "rsi10": 36.4,
-      "rsi50": 44.3,
+      "price": 28.17,
+      "rsi10": 37.3,
+      "rsi50": 44.4,
       "sma200": 29.23,
       "sma50": 29.45,
       "ema21": 28.83,
-      "pct_above_sma200": -3.72
+      "pct_above_sma200": -3.6
     }
   },
   "smh_days_below_sma200": 40,
-  "composer_dry_run": {
-    "symphonies_evaluated": 9,
-    "symphonies_rebalancing": 9,
-    "total_pv": 1001114.8
-  },
   "zscore_signals": {
     "QQQ_SPY": {
-      "z_today": -1.293,
+      "z_today": -1.381,
       "threshold": 1.5,
       "direction": "ge",
       "fired_today": false,
@@ -503,7 +498,7 @@
       "days_since_fire": 181
     },
     "QQQ_RSP": {
-      "z_today": -1.6,
+      "z_today": -1.685,
       "threshold": -1.5,
       "direction": "le",
       "fired_today": true,
@@ -511,7 +506,7 @@
       "days_since_fire": 0
     },
     "QQQE_QQQ": {
-      "z_today": 1.398,
+      "z_today": 1.447,
       "threshold": -2.5,
       "direction": "le",
       "fired_today": false,
@@ -534,16 +529,16 @@
     },
     "breadth": 0,
     "ibs_sma3": {
-      "SPY": 0.76,
-      "QQQ": 0.6214,
-      "SMH": 0.5027,
-      "XLK": 0.6077
+      "SPY": 0.7421,
+      "QQQ": 0.534,
+      "SMH": 0.4573,
+      "XLK": 0.5458
     },
     "rsi10": {
-      "SPY": 60.5,
-      "QQQ": 59.1,
-      "SMH": 50.3,
-      "XLK": 57.1
+      "SPY": 58.9,
+      "QQQ": 57.0,
+      "SMH": 48.6,
+      "XLK": 55.3
     },
     "equity_budget": 0.8,
     "faltering": {
@@ -562,87 +557,88 @@
     "branches": {
       "L1": {
         "active": false,
-        "labu_rsi10": 44.7954,
+        "labu_rsi10": 41.7504,
         "threshold": 25.0,
         "desc": "LABU RSI(10) < 25",
         "cumret_20d": {
-          "LABU": -0.0987,
-          "SOXL": -0.0416
+          "LABU": -0.1176,
+          "SOXL": -0.0619
         }
       },
       "L2A": {
         "active": false,
-        "spy_price": 738.04,
-        "spy_sma200": 733.6639,
-        "upro_price": 125.88,
-        "upro_sma200": 134.631,
-        "upro_sma25": 118.9587,
+        "spy_price": 736.23,
+        "spy_sma200": 733.6549,
+        "upro_price": 124.73,
+        "upro_sma200": 134.6252,
+        "upro_sma25": 118.9127,
         "desc": "SPY>SMA200 & UPRO>SMA200 & SMA25(UPRO)<SMA200(UPRO)"
       },
       "L2B": {
         "active": false,
-        "qqq_price": 677.845,
-        "qqq_sma200": 687.487,
-        "tqqq_price": 53.78,
-        "tqqq_sma200": 65.3115,
-        "tqqq_sma20": 50.0126,
+        "qqq_price": 674.72,
+        "qqq_sma200": 687.4714,
+        "tqqq_price": 53.01,
+        "tqqq_sma200": 65.3077,
+        "tqqq_sma20": 49.9741,
         "desc": "QQQ>SMA200 & TQQQ>SMA200 & SMA20(TQQQ)<SMA200(TQQQ)"
       },
       "L2C": {
         "active": false,
-        "gdxj_rsi10": 44.237,
+        "gdxj_rsi10": 40.3461,
         "threshold": 21.0,
         "desc": "GDXJ RSI(10) < 21"
       },
       "L3": {
         "active": false,
-        "cper_price": 32.645,
-        "cper_ema9": 32.5765,
-        "spy_price": 738.04,
-        "spy_ema9": 729.801,
-        "copx_price": 60.47,
-        "copx_ema9": 60.7721,
+        "cper_price": 32.33,
+        "cper_ema9": 32.5135,
+        "spy_price": 736.23,
+        "spy_ema9": 729.439,
+        "copx_price": 59.79,
+        "copx_ema9": 60.6361,
         "desc": "CPER>EMA9 & SPY<EMA9 & COPX>EMA9"
       },
       "L4": {
         "active": false,
-        "sphb_rsi10": 56.6345,
-        "xlp_rsi10": 51.6716,
+        "sphb_rsi10": 54.4738,
+        "xlp_rsi10": 53.5892,
         "desc": "SPHB RSI(10)>77 & XLP RSI(10)<40"
       }
     },
     "default_rotation_ranking": [
       {
         "ticker": "CTA",
-        "rsi14": 34.3788
+        "rsi14": 31.3137
       },
       {
         "ticker": "KMLM",
-        "rsi14": 37.8317
-      },
-      {
-        "ticker": "DBMF",
-        "rsi14": 54.053
+        "rsi14": 38.4319
       },
       {
         "ticker": "MNA",
-        "rsi14": 55.1264
+        "rsi14": 50.5739
+      },
+      {
+        "ticker": "DBMF",
+        "rsi14": 57.0901
       }
     ],
     "near_threshold": [
-      "L3: COPX price -0.50% vs EMA9 (needs >)"
+      "L3: CPER price -0.56% vs EMA9 (needs >)",
+      "L3: SPY price +0.93% vs EMA9 (needs <)"
     ]
   },
   "beware_2008": {
     "qqq": {
-      "price": 677.84,
-      "sma200": 687.49,
-      "pct": -1.4
+      "price": 674.72,
+      "sma200": 687.47,
+      "pct": -1.9
     },
     "xlp": {
-      "price": 89.0,
+      "price": 89.22,
       "sma200": 83.97,
-      "pct": 6.0
+      "pct": 6.3
     },
     "fired": false,
     "days": 0
