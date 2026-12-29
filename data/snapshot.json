@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_utc": "2026-12-29T00:35:13.426625+00:00",
-    "generated_et": "2026-12-28 19:35:13 ET",
+    "generated_utc": "2026-12-29T02:45:54.412622+00:00",
+    "generated_et": "2026-12-28 21:45:54 ET",
     "ticker_count": 59,
     "version": "1.2"
   },
@@ -13,7 +13,7 @@
         "active": false
       },
       "USDU_RSI_lt_25": {
-        "value": 29.5,
+        "value": 62.1,
         "threshold": 25,
         "active": false
       },
@@ -227,12 +227,12 @@
         "uco_rsi": 46.4,
         "uco_enhanced": false,
         "uvxy_rsi": 34.1,
-        "usdu_rsi": 29.5,
+        "usdu_rsi": 62.1,
         "supply_shock": false
       },
       "weather": {
-        "current_temp": 43.0,
-        "temp_change_7d": -5.5,
+        "current_temp": 42.0,
+        "temp_change_7d": -4.5,
         "severe_cold": false,
         "is_winter": true
       },
@@ -547,22 +547,22 @@
     },
     "USDU": {
       "price": 27.49,
-      "change_pct": -2.52,
-      "rsi10": 29.5,
-      "ema9": 28.07,
-      "ema20": 28.01,
-      "ema50": 27.68,
-      "ema200": 26.86,
-      "sma50": 27.62,
-      "sma200": 26.71,
+      "change_pct": 0.29,
+      "rsi10": 62.1,
+      "ema9": 27.44,
+      "ema20": 27.3,
+      "ema50": 26.94,
+      "ema200": 26.12,
+      "sma50": 26.86,
+      "sma200": 25.97,
       "ema_cross": "BULL",
       "above_sma200": true,
-      "vs_sma200": 2.9,
-      "vs_sma50": -0.5,
-      "ret_1d": -2.52,
-      "ret_5d": -2.24,
-      "ret_10d": -2.28,
-      "ret_20d": -1.01
+      "vs_sma200": 5.9,
+      "vs_sma50": 2.4,
+      "ret_1d": 0.29,
+      "ret_5d": 0.58,
+      "ret_10d": 0.54,
+      "ret_20d": 1.84
     },
     "BND": {
       "price": 70.73,
@@ -1013,12 +1013,12 @@
       "sma200": 43.62,
       "ema_cross": "BEAR",
       "above_sma200": false,
-      "vs_sma200": -10.2,
+      "vs_sma200": -10.1,
       "vs_sma50": -2.8,
       "ret_1d": -1.46,
       "ret_5d": 9.07,
-      "ret_10d": 6.63,
-      "ret_20d": -0.39
+      "ret_10d": 6.64,
+      "ret_20d": -0.38
     },
     "INDL": {
       "price": 47.56,
@@ -1040,23 +1040,23 @@
       "ret_20d": -4.44
     },
     "BTC-USD": {
-      "price": 49017.01,
-      "change_pct": -0.45,
-      "rsi10": 51.9,
-      "ema9": 48380.55,
-      "ema20": 48762.07,
-      "ema50": 54947.6,
-      "ema200": 67597.06,
-      "sma50": 55034.07,
-      "sma200": 68249.9,
+      "price": 48903.4,
+      "change_pct": -0.68,
+      "rsi10": 51.4,
+      "ema9": 48357.82,
+      "ema20": 48751.25,
+      "ema50": 54943.14,
+      "ema200": 67595.93,
+      "sma50": 55031.8,
+      "sma200": 68249.33,
       "ema_cross": "BEAR",
       "above_sma200": false,
-      "vs_sma200": -28.2,
-      "vs_sma50": -10.9,
-      "ret_1d": -0.45,
-      "ret_5d": 4.29,
-      "ret_10d": 7.25,
-      "ret_20d": 3.64
+      "vs_sma200": -28.3,
+      "vs_sma50": -11.1,
+      "ret_1d": -0.68,
+      "ret_5d": 4.05,
+      "ret_10d": 7.0,
+      "ret_20d": 3.4
     },
     "AMD": {
       "price": 484.13,
