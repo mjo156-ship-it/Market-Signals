@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-30T21:16:08.092002",
+  "updated_at": "2026-12-31T21:06:35.331639",
   "gate_state": {
-    "SPY": "OUT",
-    "QQQ": "OUT",
-    "SMH": "OUT",
-    "XLK": "OUT"
+    "SPY": "IN",
+    "QQQ": "IN",
+    "SMH": "IN",
+    "XLK": "IN"
   },
   "current_multiplier": {
-    "SPY": 0.0,
-    "TQQQ": 0.0,
-    "SOXL": 0.0,
-    "TECL": 0.0
+    "SPY": 1.0,
+    "TQQQ": 1.0,
+    "SOXL": 1.0,
+    "TECL": 1.0
   },
   "breadth_today": 0,
   "baseline": {
@@ -1170,6 +1170,66 @@
       "fwd_5d": 32.053,
       "fwd_10d": 26.082,
       "matured": true
+    },
+    {
+      "date": "2026-12-31",
+      "sleeve": "SPY",
+      "underlying": "SPY",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.3764,
+      "own_rsi10": 48.0,
+      "breadth": 0,
+      "entry_price": 723.3699951171875,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
+    },
+    {
+      "date": "2026-12-31",
+      "sleeve": "TQQQ",
+      "underlying": "QQQ",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.3381,
+      "own_rsi10": 48.9,
+      "breadth": 0,
+      "entry_price": 50.04999923706055,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
+    },
+    {
+      "date": "2026-12-31",
+      "sleeve": "SOXL",
+      "underlying": "SMH",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.2527,
+      "own_rsi10": 43.3,
+      "breadth": 0,
+      "entry_price": 33.70000076293945,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
+    },
+    {
+      "date": "2026-12-31",
+      "sleeve": "TECL",
+      "underlying": "XLK",
+      "signal_type": "gate_entry",
+      "multiplier": 1.0,
+      "ibs_sma3": 0.3118,
+      "own_rsi10": 48.3,
+      "breadth": 0,
+      "entry_price": 90.70999908447266,
+      "fwd_1d": null,
+      "fwd_5d": null,
+      "fwd_10d": null,
+      "matured": false
     }
   ],
   "rolling": {
