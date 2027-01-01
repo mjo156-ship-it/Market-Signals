@@ -1,12 +1,12 @@
 {
-  "generated_at_local": "2027-01-01T16:01:52.087036",
-  "generated_at_utc": "2027-01-01T16:01:52.087048Z",
-  "mode": "preclose",
+  "generated_at_local": "2027-01-01T21:07:29.484656",
+  "generated_at_utc": "2027-01-01T21:07:29.484665Z",
+  "mode": "close",
   "summary": {
-    "total_alerts": 9,
+    "total_alerts": 5,
     "buy_count": 1,
     "exit_count": 1,
-    "warning_count": 7
+    "warning_count": 3
   },
   "alerts": [
     {
@@ -28,26 +28,6 @@
       "title": "\u26a0\ufe0f IBS FALTERING",
       "message": "gate_entry_TQQQ trailing WR 46% vs baseline 59% [lo 54%], n=13 \u2014 investigate/suspend this tier by hand",
       "category": "warning"
-    },
-    {
-      "title": "\ud83d\udfe1 IBS WATCH (provisional)",
-      "message": "SPY 1.0x (SPY IBS 0.38, RSI 48, breadth 0) \u2014 provisional; IBS final at close",
-      "category": "watch"
-    },
-    {
-      "title": "\ud83d\udfe1 IBS WATCH (provisional)",
-      "message": "TQQQ 1.0x (QQQ IBS 0.34, RSI 49, breadth 0) \u2014 provisional; IBS final at close",
-      "category": "watch"
-    },
-    {
-      "title": "\ud83d\udfe1 IBS WATCH (provisional)",
-      "message": "SOXL 1.0x (SMH IBS 0.25, RSI 43, breadth 0) \u2014 provisional; IBS final at close",
-      "category": "watch"
-    },
-    {
-      "title": "\ud83d\udfe1 IBS WATCH (provisional)",
-      "message": "TECL 1.0x (XLK IBS 0.31, RSI 48, breadth 0) \u2014 provisional; IBS final at close",
-      "category": "watch"
     },
     {
       "title": "\ud83d\udd35 MERGED TRIGGERS: L3_CPER_SHINES",
@@ -255,13 +235,13 @@
       "pct_above_sma200": 4.36
     },
     "BTC-USD": {
-      "price": 49016.29,
-      "rsi10": 51.2,
-      "rsi50": 40.2,
-      "sma200": 67931.37,
-      "sma50": 53074.23,
-      "ema21": 48965.05,
-      "pct_above_sma200": -27.84
+      "price": 48432.68,
+      "rsi10": 48.5,
+      "rsi50": 39.9,
+      "sma200": 67928.45,
+      "sma50": 53062.56,
+      "ema21": 48911.99,
+      "pct_above_sma200": -28.7
     },
     "AMD": {
       "price": 466.37,
