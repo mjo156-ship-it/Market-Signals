@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T01:55:16.703689+00:00",
+  "timestamp": "2027-01-02T02:52:51.550985+00:00",
   "mode": "append",
   "succeeded": [
     "AMD",
@@ -10,7 +10,6 @@
     "BOIL",
     "BOND",
     "BTAL",
-    "BTC-USD",
     "CORP",
     "CPER",
     "CRAK",
@@ -94,20 +93,15 @@
     "XLY",
     "YINN"
   ],
-  "skipped": [],
-  "failed": [],
-  "warnings": [
-    {
-      "ticker": "BTC-USD",
-      "yf_close": 47100.1914,
-      "snapshot_price": 47584.81,
-      "pct_diff": 1.018
-    }
+  "skipped": [
+    "BTC-USD"
   ],
+  "failed": [],
+  "warnings": [],
   "counts": {
     "total": 91,
-    "ok": 91,
-    "skipped": 0,
+    "ok": 90,
+    "skipped": 1,
     "failed": 0
   }
 }
